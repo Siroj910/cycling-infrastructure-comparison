@@ -16,3 +16,12 @@ Commits up to 28 Oct 2026 made with AI help carry a `Co-Authored-By: Claude` tra
 - **Checked (loader):** loading the replayed 26 Oct pair gives 7,711 / 4,841 eligible ways and 421.1 / 381.0 km core length, matching the collector; 43 / 27 query-matched ways excluded by the classification rules are logged as warnings.
 - **Pair 1:** Claude wrote a run script; I ran it on my Mac (Python 3.12.14). Run `20261028T065624Z` on overpass-api.de: PAIR_VALID, 3,328 / 2,024 lower-bound core segments, 421.15 / 381.0 km; loaded into SQLite (12,871 facilities). Claude then saved the procedure as `scripts/run_pair.sh` for pairs 2-4.
 - **My review / changes:** _to fill in_
+
+## 2026-12-07 (Mon)
+
+- **Tool:** Claude (Anthropic), chat session.
+- **Asked:** run the project, check its state, and build milestone 1 (query layer, issue #4).
+- **Produced:** `bikecollect/query.py` (six queries and record retrieval with provenance, plus a command line), `tests/test_query.py` (5 tests), `docs/checkpoints/cp1.md` (value statement, demo script, test spec). 41 tests pass.
+- **Also:** Pair 2 was collected by me on my Mac with `scripts/run_pair.sh 2` (run `20261207T045508Z`, valid).
+- **Checked:** queries run on the real database; protection shares add up to 100%; record lookup returns source, times, hashes and code commit.
+- **My review / changes:** _to fill in_
