@@ -1,7 +1,7 @@
 # AI use log
 
 Dated record of AI assistance (tool, what was asked, what was produced, what I checked or changed).
-Commits made with AI help carry a `Co-Authored-By: Claude` trailer.
+Commits up to 28 Oct 2026 made with AI help carry a `Co-Authored-By: Claude` trailer. Later commits are under my name only; AI help is recorded in this log instead.
 
 ## 2026-10-28 (Wed)
 
