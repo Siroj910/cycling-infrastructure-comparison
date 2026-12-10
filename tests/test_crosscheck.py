@@ -80,12 +80,13 @@ def test_every_sampled_edge_has_an_outcome_and_the_result_file_is_written(conn, 
         assert all(s["outcome"] for s in c["samples"]) and c["checked"] == len(c["samples"])
 
 
-def test_layer_download_follows_pages_and_reports_http_errors():
+def test_layer_download_follows_pages_and_reports_http_errors(monkeypatch):
+    monkeypatch.setattr(X.time, "sleep", lambda s: None)
     pages = {"a": {"features": [1], "_links": {"next": {"href": "b"}}}, "b": {"features": [2]}}
     X.SOURCES["Amsterdam"]["url"] = "a"
     feats, meta = X.fetch_layer("Amsterdam", get=lambda url, h: (200, json.dumps(pages[url]).encode(), {}))
     assert feats == [1, 2] and meta["features_downloaded"] == 2 and len(meta["sha256"]) == 64
-    with pytest.raises(RuntimeError, match="HTTP 403"):
+    with pytest.raises(RuntimeError, match="HTTP 403 on page 1"):
         X.fetch_layer("Amsterdam", get=lambda url, h: (403, b"", {}))
 
 

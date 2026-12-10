@@ -6,7 +6,7 @@ Needs network access to the municipal services unless --file is given. An Amster
 read from the environment variable AMSTERDAM_API_KEY and is never stored. A layer that cannot be obtained is reported
 as unavailable; it is not replaced by anything else. Neither source is ground truth, so there is no pass mark.
 """
-import argparse, hashlib, json, math, os, random, sys
+import argparse, hashlib, json, math, os, random, sys, time
 from datetime import datetime, timezone
 
 from shapely.geometry import LineString, Point, shape
@@ -17,6 +17,7 @@ from .grid import Area
 from .query import latest_valid_run
 
 MATCH_M = 15.0
+PAGE_PAUSE_S = 0.5
 SAMPLE = 50
 CITY_ORDER = ("Amsterdam", "Copenhagen")
 SOURCES = {
@@ -56,15 +57,19 @@ def fetch_layer(city, get=http_get, max_pages=500):
     if city == "Amsterdam" and key:
         headers["X-Api-Key"] = key
     url, features, raw_hash = SOURCES[city]["url"], [], hashlib.sha256()
-    for _ in range(max_pages):
-        status, body, resp_headers = get(url, headers)
+    for page in range(1, max_pages + 1):
+        for attempt, wait in enumerate((0, 5, 20, 60)):
+            time.sleep(wait if wait else (PAGE_PAUSE_S if page > 1 else 0))
+            status, body, resp_headers = get(url, headers)
+            if status == 200 or status not in (403, 429, 500, 502, 503, 504):
+                break
         if status != 200:
-            raise RuntimeError(f"{city}: HTTP {status} from {url.split('?')[0]}")
+            snippet = body[:200].decode("utf-8", "replace") if body else ""
+            raise RuntimeError(f"{city}: HTTP {status} on page {page} ({len(features)} features so far): {snippet}")
         raw_hash.update(body)
         doc = json.loads(body)
-        items, nxt = layer_items(doc)
+        items, url = layer_items(doc)
         features += items
-        url = nxt
         if not url:
             break
     if not features:
