@@ -6,6 +6,9 @@ Tables
   snapshots        one row per city response saved in a run
   source_features  eligible facilities in a snapshot (one OSM way can give several, e.g. left + right lanes)
   quality_events   every check result (C1-C7 per snapshot, P1-P6 per run, load-time checks)
+  quarantine       facilities held out of analysis (duplicates), with the reason
+  gap_reviews      human decisions on facilities flagged for review
+View analysis_features: facilities of valid pairs, minus quarantined ones. Analysis and queries read this.
 
 The database is derived data: it is not committed and can always be rebuilt from the raw
 snapshots in data/ with `python -m bikecollect.load --all`.
@@ -13,7 +16,7 @@ snapshots in data/ with `python -m bikecollect.load --all`.
 import os, sqlite3
 
 DEFAULT_DB = os.path.join("data", "bikecollect.sqlite")
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS provenance (
@@ -98,6 +101,38 @@ CREATE TABLE IF NOT EXISTS quality_events (
     created_utc  TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS ix_events_run ON quality_events(run_id, snapshot_id);
+
+CREATE TABLE IF NOT EXISTS quarantine (
+    snapshot_id  TEXT NOT NULL,
+    osm_way_id   INTEGER NOT NULL,
+    facility_no  INTEGER NOT NULL,
+    reason       TEXT NOT NULL CHECK (reason IN ('duplicate_geometry')),
+    detail       TEXT,
+    detected_utc TEXT NOT NULL,
+    PRIMARY KEY (snapshot_id, osm_way_id, facility_no),
+    FOREIGN KEY (snapshot_id, osm_way_id, facility_no)
+        REFERENCES source_features(snapshot_id, osm_way_id, facility_no)
+);
+
+CREATE TABLE IF NOT EXISTS gap_reviews (
+    review_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+    snapshot_id  TEXT NOT NULL,
+    osm_way_id   INTEGER NOT NULL,
+    facility_no  INTEGER NOT NULL,
+    decision     TEXT NOT NULL CHECK (decision IN ('confirm_P', 'confirm_U', 'confirm_X', 'exclude')),
+    note         TEXT,
+    reviewed_utc TEXT NOT NULL,
+    FOREIGN KEY (snapshot_id, osm_way_id, facility_no)
+        REFERENCES source_features(snapshot_id, osm_way_id, facility_no)
+);
+
+CREATE VIEW IF NOT EXISTS analysis_features AS
+SELECT f.*, s.city, s.run_id
+FROM source_features f
+JOIN snapshots s ON s.snapshot_id = f.snapshot_id
+LEFT JOIN quarantine q ON q.snapshot_id = f.snapshot_id AND q.osm_way_id = f.osm_way_id
+                      AND q.facility_no = f.facility_no
+WHERE s.pair_valid = 1 AND q.snapshot_id IS NULL;
 """
 
 
@@ -115,7 +150,7 @@ def connect(path: str = DEFAULT_DB) -> sqlite3.Connection:
 def init_schema(conn: sqlite3.Connection) -> None:
     """Create all tables if missing (idempotent) and record the schema version."""
     version = conn.execute("PRAGMA user_version").fetchone()[0]
-    if version not in (0, SCHEMA_VERSION):
+    if version not in (0, 1, SCHEMA_VERSION):
         raise RuntimeError(f"database schema version {version}, code expects {SCHEMA_VERSION}")
     conn.executescript(SCHEMA)
     conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")

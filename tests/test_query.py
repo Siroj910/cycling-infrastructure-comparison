@@ -12,6 +12,7 @@ def db_path(tmp_path):
     conn = db.connect(path)
     Ld.load_run(conn, out)
     conn.execute("UPDATE provenance SET pair_valid = 1")
+    conn.execute("UPDATE snapshots SET pair_valid = 1")
     conn.commit()
     conn.close()
     return path

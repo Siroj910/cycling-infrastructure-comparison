@@ -37,6 +37,19 @@ Builds `data/bikecollect.sqlite` (git-ignored; always rebuilt from the raw snaps
 SHA-256 in `provenance.json` before loading; a mismatch is logged and that snapshot is refused. Re-loading a run
 does nothing.
 
+## Queries, quality and review
+
+```
+python -m bikecollect.query list                  # six stakeholder queries
+python -m bikecollect.query protection_share      # latest valid pair
+python -m bikecollect.query record <snapshot_id> <osm_way_id>
+python -m bikecollect.review export               # facilities that need a human decision -> reviews/*.csv
+python -m bikecollect.review import <file.csv>
+```
+
+Loading a run quarantines duplicate facilities and flags repeated responses. Queries and analysis read the
+`analysis_features` view: valid pairs only, quarantined facilities left out. Checkpoint notes are in `docs/checkpoints/`.
+
 ## Feasibility run (pre-approval, not assessed)
 
 `feasibility/20261026T142511Z/` holds the paired test from 26 Oct 2026. It is never moved into `data/` or used in

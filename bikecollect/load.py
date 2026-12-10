@@ -17,6 +17,7 @@ from shapely.ops import transform as shp_transform
 from . import db as D
 from .classify import classify
 from .collect import DATA_ROOT, FORBIDDEN_DIR
+from .quality import check_repeated_responses, quarantine_duplicates
 from .feasibility_pair import frame
 
 ASSESSED = "ASSESSED POST-APPROVAL COLLECTION"
@@ -44,13 +45,17 @@ def _source_id(conn, endpoint, order):
 
 
 def _features(js, city):
-    """Eligible facilities from one raw response: rows for source_features (+ count of unclassified ways)."""
+    """Eligible facilities from one raw response: rows for source_features, count of unclassified ways, count of repeated way ids."""
     fwd, core, _ = frame(city)
     proj = lambda x, y, z=None: fwd.transform(x, y)
-    rows, unclassified = [], 0
+    rows, unclassified, repeated, seen = [], 0, 0, set()
     for w in js.get("elements", []):
         if w.get("type") != "way":
             continue
+        if w["id"] in seen:
+            repeated += 1
+            continue
+        seen.add(w["id"])
         tags = w.get("tags", {})
         facs = classify(tags)
         if not facs:
@@ -63,7 +68,7 @@ def _features(js, city):
             rows.append((w["id"], i, f.category, f.side, f.protection, int(f.in_length), int(f.in_topology),
                          f.reason, tags.get("highway"), round(length, 2), round(core_len, 2),
                          json.dumps(tags, sort_keys=True), json.dumps(w["nodes"]), json.dumps(coords)))
-    return rows, unclassified
+    return rows, unclassified, repeated
 
 
 def check_run_dir(run_dir):
@@ -128,15 +133,20 @@ def load_run(conn, run_dir):
                 _event(conn, run_id, sid, "load", "raw_hash_matches", True, "info")
                 for k, v in comp.items():
                     _event(conn, run_id, sid, "collect", k, v, "info" if v else "error")
-                rows, unclassified = _features(js, city)
+                rows, unclassified, repeated = _features(js, city)
                 conn.executemany("INSERT INTO source_features VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                                  [(sid,) + r for r in rows])
                 _event(conn, run_id, sid, "load", "features_loaded", True, "info", f"{len(rows)} facilities")
                 if unclassified:
                     _event(conn, run_id, sid, "load", "all_ways_classified", False, "warning",
                            f"{unclassified} ways returned by the query had no eligible facility")
+                if repeated:
+                    _event(conn, run_id, sid, "load", "repeated_way_ids", False, "warning",
+                           f"{repeated} repeated way ids in the response were skipped")
                 summary["snapshots"] += 1
                 summary["features"] += len(rows)
+        summary["quarantined"] = quarantine_duplicates(conn, run_id)
+        summary["repeated_responses"] = len(check_repeated_responses(conn, run_id))
     return summary
 
 

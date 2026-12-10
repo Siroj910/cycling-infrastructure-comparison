@@ -14,41 +14,41 @@ LATEST_VALID_RUN = "SELECT run_id FROM provenance WHERE pair_valid = 1 ORDER BY 
 
 QUERIES = {
     "protection_share": ("Facility length by protection level (P, U, X) per city and its share of L", True, """
-        SELECT s.city, f.protection,
+        SELECT f.city, f.protection,
                ROUND(SUM(f.core_length_m) / 1000.0, 2) AS km,
-               ROUND(100.0 * SUM(f.core_length_m) / SUM(SUM(f.core_length_m)) OVER (PARTITION BY s.city), 1) AS pct_of_l
-        FROM source_features f JOIN snapshots s USING (snapshot_id)
-        WHERE s.run_id = :run_id AND f.in_length = 1
-        GROUP BY s.city, f.protection ORDER BY s.city, f.protection"""),
+               ROUND(100.0 * SUM(f.core_length_m) / SUM(SUM(f.core_length_m)) OVER (PARTITION BY f.city), 1) AS pct_of_l
+        FROM analysis_features f
+        WHERE f.run_id = :run_id AND f.in_length = 1
+        GROUP BY f.city, f.protection ORDER BY f.city, f.protection"""),
     "category_mix": ("Facility count and length per category and city", True, """
-        SELECT s.city, f.category, COUNT(*) AS facilities,
+        SELECT f.city, f.category, COUNT(*) AS facilities,
                ROUND(SUM(f.core_length_m) / 1000.0, 2) AS km
-        FROM source_features f JOIN snapshots s USING (snapshot_id)
-        WHERE s.run_id = :run_id AND f.in_length = 1
-        GROUP BY s.city, f.category ORDER BY s.city, km DESC"""),
+        FROM analysis_features f
+        WHERE f.run_id = :run_id AND f.in_length = 1
+        GROUP BY f.city, f.category ORDER BY f.city, km DESC"""),
     "crossing_share": ("Share of facility length that is carriageway crossings, per city", True, """
-        SELECT s.city,
+        SELECT f.city,
                ROUND(SUM(CASE WHEN f.category = 'crossing' THEN f.core_length_m ELSE 0 END) / 1000.0, 2) AS crossing_km,
                ROUND(SUM(f.core_length_m) / 1000.0, 2) AS l_km,
                ROUND(100.0 * SUM(CASE WHEN f.category = 'crossing' THEN f.core_length_m ELSE 0 END)
                      / SUM(f.core_length_m), 2) AS crossing_pct
-        FROM source_features f JOIN snapshots s USING (snapshot_id)
-        WHERE s.run_id = :run_id AND f.in_length = 1
-        GROUP BY s.city ORDER BY s.city"""),
+        FROM analysis_features f
+        WHERE f.run_id = :run_id AND f.in_length = 1
+        GROUP BY f.city ORDER BY f.city"""),
     "pair_history": ("Every collected run: validity, time and headline counts per city", False, """
-        SELECT p.run_id, p.pair_no, p.pair_valid, p.started_utc, s.city,
+        SELECT p.run_id, p.pair_no, s.pair_valid, p.started_utc, s.city, s.service_no,
                s.eligible_ways, s.core_segments_lower, s.l_km
         FROM provenance p JOIN snapshots s USING (run_id)
-        ORDER BY p.started_utc, s.city"""),
+        ORDER BY p.started_utc, s.city, s.service_no"""),
     "quality_summary": ("Quality checks for one run: how many passed and failed", True, """
         SELECT stage, check_name, severity, COUNT(*) AS checks, SUM(1 - passed) AS failed
         FROM quality_events WHERE run_id = :run_id
         GROUP BY stage, check_name, severity ORDER BY stage, check_name"""),
     "provenance_trace": ("Where and when each snapshot of a run came from, with hashes and code commit", True, """
-        SELECT s.snapshot_id, so.endpoint, s.request_utc, s.response_utc, s.source_ts,
+        SELECT s.snapshot_id, s.pair_valid, so.endpoint, s.request_utc, s.response_utc, s.source_ts,
                s.response_sha256, p.git_commit
         FROM snapshots s JOIN provenance p USING (run_id) JOIN sources so USING (source_id)
-        WHERE s.run_id = :run_id ORDER BY s.city"""),
+        WHERE s.run_id = :run_id ORDER BY s.city, s.service_no"""),
 }
 
 

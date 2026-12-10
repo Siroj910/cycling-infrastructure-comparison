@@ -25,3 +25,12 @@ Commits up to 28 Oct 2026 made with AI help carry a `Co-Authored-By: Claude` tra
 - **Also:** Pair 2 was collected by me on my Mac with `scripts/run_pair.sh 2` (run `20261207T045508Z`, valid).
 - **Checked:** queries run on the real database; protection shares add up to 100%; record lookup returns source, times, hashes and code commit.
 - **My review / changes:** _to fill in_
+
+## 2026-12-10 (Thu)
+
+- **Tool:** Claude (Anthropic), chat session.
+- **Asked:** build milestone 2 (duplicates, quarantine, gap review) for checkpoint 2.
+- **Produced:** `bikecollect/quality.py` (duplicate geometry quarantine, repeated response flag), `bikecollect/review.py` (gap review export and import), schema version 2 in `bikecollect/db.py` (quarantine, gap_reviews, analysis_features view, upgrade from version 1), loader changes in `bikecollect/load.py`, `tests/test_quality.py` (9 tests), `docs/checkpoints/cp2.md`. 50 tests pass.
+- **Found and fixed:** my CP1 queries would have counted Amsterdam twice for Pair 3 (one service failed part-way). Queries now use `analysis_features`.
+- **Checked:** loaded all 3 pairs into a fresh database; shares match the earlier results; no duplicates in real data; 2 facilities flagged for review.
+- **My review / changes:** _to fill in_
