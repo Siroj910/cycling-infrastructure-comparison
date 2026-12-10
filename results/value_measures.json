@@ -1,0 +1,34 @@
+{
+  "collection_run": "20261210T122711Z",
+  "dashboard_response": {
+    "baseline_p95_s": 2.0,
+    "requests": 30,
+    "p95_s": 0.0281,
+    "max_s": 0.0347
+  },
+  "one_city_processing": {
+    "baseline_s": 300,
+    "achieved_s": 1.9
+  },
+  "collection_quality": {
+    "baseline_max_rejected_share": 0.05,
+    "snapshots": 2,
+    "with_hash_and_raw_file": 2,
+    "quarantined_share_max": 0.0
+  },
+  "review_effort": {
+    "Amsterdam": {
+      "mapped_candidates": 172,
+      "sites_to_inspect": 12
+    },
+    "Copenhagen": {
+      "mapped_candidates": 89,
+      "sites_to_inspect": 13
+    }
+  },
+  "ui_actions_to_evidence": {
+    "baseline": 3,
+    "achieved": 2,
+    "path": "open /gaps, open a candidate page (evidence links are on that page)"
+  }
+}
