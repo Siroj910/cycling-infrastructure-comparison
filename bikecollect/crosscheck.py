@@ -62,9 +62,9 @@ def fetch_layer(city, get=http_get, max_pages=500):
             raise RuntimeError(f"{city}: HTTP {status} from {url.split('?')[0]}")
         raw_hash.update(body)
         doc = json.loads(body)
-        features += doc.get("features", [])
-        nxt = (doc.get("_links") or {}).get("next") or {}
-        url = nxt.get("href") if isinstance(nxt, dict) else None
+        items, nxt = layer_items(doc)
+        features += items
+        url = nxt
         if not url:
             break
     if not features:
@@ -73,17 +73,29 @@ def fetch_layer(city, get=http_get, max_pages=500):
                       "features_downloaded": len(features), "sha256": raw_hash.hexdigest()}
 
 
+def layer_items(doc):
+    """Features of one response page and the URL of the next page. Accepts GeoJSON, HAL JSON and plain lists."""
+    if isinstance(doc, list):
+        return doc, None
+    items = doc.get("features")
+    if items is None:
+        embedded = doc.get("_embedded") or {}
+        items = next((v for v in embedded.values() if isinstance(v, list)), [])
+    nxt = (doc.get("_links") or {}).get("next") or {}
+    return items, nxt.get("href") if isinstance(nxt, dict) else None
+
+
 def read_layer(path):
     with open(path, "rb") as fh:
         body = fh.read()
-    doc = json.loads(body)
-    return doc.get("features", []), {"source": os.path.basename(path), "licence": "as supplied", "retrieved_utc": utc(),
-                                     "features_downloaded": len(doc.get("features", [])),
+    items, _ = layer_items(json.loads(body))
+    return items, {"source": os.path.basename(path), "licence": "as supplied", "retrieved_utc": utc(),
+                                     "features_downloaded": len(items),
                                      "sha256": hashlib.sha256(body).hexdigest()}
 
 
 def feature_geometry(f):
-    g = f.get("geometry") or (f.get("properties") or {}).get("geometrie")
+    g = f.get("geometry") or f.get("geometrie") or (f.get("properties") or {}).get("geometrie")
     return shape(g) if g else None
 
 

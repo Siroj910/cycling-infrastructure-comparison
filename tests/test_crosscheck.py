@@ -87,3 +87,10 @@ def test_layer_download_follows_pages_and_reports_http_errors():
     assert feats == [1, 2] and meta["features_downloaded"] == 2 and len(meta["sha256"]) == 64
     with pytest.raises(RuntimeError, match="HTTP 403"):
         X.fetch_layer("Amsterdam", get=lambda url, h: (403, b"", {}))
+
+
+def test_layer_items_accepts_geojson_hal_and_plain_lists():
+    assert X.layer_items({"features": [1], "_links": {"next": {"href": "n"}}}) == ([1], "n")
+    assert X.layer_items({"_embedded": {"edges": [1, 2]}}) == ([1, 2], None)
+    assert X.layer_items([1, 2, 3]) == ([1, 2, 3], None)
+    assert X.feature_geometry({"geometrie": {"type": "Point", "coordinates": [0, 0]}}) is not None
