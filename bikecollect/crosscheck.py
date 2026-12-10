@@ -67,10 +67,11 @@ def amsterdam_variants(window):
     def wkt(a, b, c, d, swap):
         pt = (lambda x, y: f"{y} {x}") if swap else (lambda x, y: f"{x} {y}")
         return "POLYGON((" + ",".join(pt(x, y) for x, y in ((a, b), (c, b), (c, d), (a, d), (a, b))) + "))"
-    for swap in (False, True):
-        for crs in ("EPSG:4326", None):
-            yield f"lon-lat order {'swapped' if swap else 'normal'}, Accept-Crs {crs}", \
-                f"geometrie[intersects]={quote(wkt(w, s_, e, n, swap), safe='(),')}", ({"Accept-Crs": crs} if crs else {})
+    for field in ("geometrie", "geometry"):
+        for swap in (False, True):
+            for crs in ("EPSG:4326", None):
+                yield (f"{field}, {'lat-lon' if swap else 'lon-lat'}, Accept-Crs {crs}",
+                       f"{field}[intersects]={quote(wkt(w, s_, e, n, swap), safe='(),')}", ({"Accept-Crs": crs} if crs else {}))
 
 
 def probe_amsterdam(get, base, window, headers):
@@ -78,7 +79,7 @@ def probe_amsterdam(get, base, window, headers):
     tried = []
     for label, query, extra in amsterdam_variants(window):
         status, body, _ = get(f"{base}&_pageSize=1&{query}", {**headers, **extra})
-        tried.append(f"{label}: HTTP {status}")
+        tried.append(f"{label}: HTTP {status} {body[:120].decode('utf-8', 'replace') if status != 200 and body else ''}".strip())
         if status != 200:
             continue
         try:
