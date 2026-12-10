@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<h1>Candidate {{ cand.candidate_id }}</h1>
+<p>{{ cand.city }} · {{ cand.kind }} · distance {{ cand.distance_m if cand.distance_m is not none else 'n/a' }} m · components {{ cand.component_a }}{{ ' and ' ~ cand.component_b if cand.component_b }}</p>
+<h2>Evidence to inspect</h2>
+<ul>{% for w in ways %}<li>OSM way <a href="https://www.openstreetmap.org/way/{{ w.way_id }}">{{ w.way_id }}</a> · component {{ w.component_id }} · {{ w.category }} · {{ w.protection }}</li>{% endfor %}</ul>
+<p class="small">Distinguish an intended end, a missing mapped connection, grade separation, a duplicate representation and a processing error. A municipal disagreement alone does not confirm a physical gap.</p>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<form method="post"><table>
+<tr><td>Status</td><td><select name="status">{% for s in statuses %}<option value="{{ s }}">{{ s }}</option>{% endfor %}</select></td></tr>
+<tr><td>Reviewer</td><td><input name="reviewer"></td></tr>
+<tr><td>Evidence URL</td><td><input name="evidence_url" size="50"></td></tr>
+<tr><td>Evidence date</td><td><input name="evidence_date" placeholder="YYYY-MM-DD"></td></tr>
+<tr><td>Uncertainty</td><td><input name="uncertainty" size="50"></td></tr>
+<tr><td>Note</td><td><input name="note" size="50"></td></tr>
+<tr><td>Recheck</td><td><label><input type="checkbox" name="is_recheck" value="1"> this is a recheck of an earlier review</label></td></tr>
+</table><button type="submit">Save review</button></form>
+<h2>Review history</h2>
+<table><tr><th>When (UTC)</th><th>Status</th><th>Reviewer</th><th>Evidence</th><th>Recheck</th></tr>
+{% for r in reviews %}<tr><td>{{ r.reviewed_utc }}</td><td>{{ r.status }}</td><td>{{ r.reviewer }}</td><td>{{ r.evidence_url }} {{ r.evidence_date }}</td><td>{{ 'yes' if r.is_recheck else '' }}</td></tr>{% endfor %}</table>
+<p><a href="/gaps">Back to list</a></p>
+{% endblock %}

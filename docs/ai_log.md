@@ -43,3 +43,12 @@ Commits up to 28 Oct 2026 made with AI help carry a `Co-Authored-By: Claude` tra
 - **Found:** my CP1 queries differ from the six approved queries in the proposal; the approved ones will replace them. The approved gap review (candidate gaps between components) is not the same as the classification review I built in M2; it will be added later.
 - **Checked:** totals and protection shares match the feasibility results and the collector reports; cell lengths reconcile to the core length; two-fit methods (full, Ord) agree; results are reproducible with the fixed seed.
 - **My review / changes:** _to fill in_
+
+## 2026-12-10 (Thu), night
+
+- **Tool:** Claude (Anthropic), chat session.
+- **Asked:** build milestone 4 (working end-to-end system, checkpoint 4).
+- **Produced:** `bikecollect/gaps.py` (candidate gaps, controls, review records), `bikecollect/web.py` and templates (dashboard), the six approved queries in `bikecollect/query.py` (replacing my CP1 queries), schema version 4 (city_indicators, gap_candidates, gap_candidate_reviews), `tests/test_gaps.py`, `tests/test_web.py`, `docs/checkpoints/cp4.md`, saved query outputs in `results/queries/`. 83 tests pass.
+- **Found and fixed:** a failed run against the shared database left a stale journal; I checked it, restored the database and kept the old journal in `_to_delete/`. The database is derived data and can be rebuilt with `load --all`.
+- **Checked:** dashboard pages and API on the real data (95th percentile 0.03 s); candidates on real data: Amsterdam 172, Copenhagen 89 mapped candidates, 20 selected per city.
+- **My review / changes:** _to fill in_

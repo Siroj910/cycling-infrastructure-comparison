@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from . import config as C, db as D, metrics as M, network as N, stats as S
+from . import config as C, db as D, gaps as G, metrics as M, network as N, stats as S
 from .grid import Area
 from .query import latest_valid_run
 
@@ -139,10 +139,11 @@ def persist(conn, res, work):
         snap = res["cities"][city]["snapshot_id"]
         pid = f"{snap}_p_{config_hash[:8]}"
         ids[city] = pid
-        if conn.execute("SELECT 1 FROM processing_runs WHERE run_id = ?", (pid,)).fetchone():
-            continue
         w = work[city]
         area, edges, graph = w["area"], w["edges"], w["graph"]
+        if conn.execute("SELECT 1 FROM processing_runs WHERE run_id = ?", (pid,)).fetchone():
+            save_derived(conn, pid, res["cities"][city], w)
+            continue
         with conn:
             conn.execute("INSERT INTO processing_runs VALUES (?, ?, ?, ?, ?, 'complete')", (pid, snap, git_commit(), config_hash, now()))
             conn.executemany("INSERT INTO network_nodes VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -160,7 +161,20 @@ def persist(conn, res, work):
             conn.executemany("INSERT INTO cell_metrics VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                              [(pid, i, float(a["L"][i]), float(a["P"][i]), float(a["U"][i]), float(a["X"][i]),
                                float(a["L"][i]), METHOD_VERSION) for i in range(len(a["L"]))])
+        save_derived(conn, pid, res["cities"][city], w)
     return ids
+
+
+def save_derived(conn, pid, city_res, w):
+    """Store the indicator row and the candidate gaps for one processing run. Safe to repeat."""
+    p, ind = city_res["variants"]["primary"], city_res["indicators"]
+    with conn:
+        conn.execute("INSERT OR REPLACE INTO city_indicators VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                     (pid, p["L_km"], p["P_km"], p["U_km"], p["X_km"], p["window_density_km_per_km2"],
+                      p["protected_ratio_pct"], p["unknown_share_pct"], ind["connectivity_pct"], ind["component_count"],
+                      ind["structural_nodes"], ind["dead_ends"], ind["dead_end_rate_pct"]))
+    cands, controls = G.find_candidates(w["edges"], w["graph"], w["node_xy"], w["area"], pid)
+    G.save_candidates(conn, pid, cands, controls)
 
 
 def to_jsonable(o):

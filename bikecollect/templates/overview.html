@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h1>Amsterdam and Copenhagen: mapped cycling infrastructure</h1>
+{% if not rows %}<div class="note">No analysis yet. Run <code>python -m bikecollect.load --all</code> then <code>python -m bikecollect.analyse</code>.</div>
+{% else %}
+<h2>Four indicators, latest valid pair</h2>
+<table><tr><th>City</th><th>Length km</th><th>Density km/km²</th><th>Protected share %</th><th>Unknown %</th><th>Connectivity %</th><th>Components</th><th>Dead-end rate %</th></tr>
+{% for r in rows %}<tr><td>{{ r.city }}</td><td>{{ r.length_km }}</td><td>{{ r.density_km_per_km2 }}</td><td>{{ r.protected_ratio_pct }}</td><td>{{ r.unknown_share_pct }}</td><td>{{ r.connectivity_pct }}</td><td>{{ r.component_count }}</td><td>{{ r.dead_end_rate_pct }}</td></tr>{% endfor %}</table>
+<p class="small">The indicators are reported side by side; they are not combined into a best-city score.</p>
+{% if analysis %}{% set se = analysis.spatial_error %}
+<h2>Confirmatory density comparison</h2>
+{% if se.confirmatory %}<p>Spatial error model (128 cells): β<sub>city</sub> = {{ '%.2f'|format(se.sem.beta_city) }} km/km² (Copenhagen minus Amsterdam), 95% CI [{{ '%.2f'|format(se.sem.ci95[0]) }}, {{ '%.2f'|format(se.sem.ci95[1]) }}], p = {{ '%.2f'|format(se.sem.p) }}. Checks D1–D3 hold.
+{% if se.sem.p < 0.05 %}The density difference is statistically supported.{% else %}H0 is not rejected: the density difference is an observed difference, not a statistically supported one.{% endif %}</p>
+{% else %}<div class="note">No confirmatory p-value: {{ se.decision }}.</div>{% endif %}
+<p class="small">Density order unchanged across all sensitivity runs: {{ 'yes' if analysis.ordering_robust.density_order else 'no' }}. Protection order unchanged: {{ 'yes' if analysis.ordering_robust.protection_order else 'no' }}.</p>
+{% endif %}
+{% if figures %}<h2>Figures</h2>{% for f in figures %}<p><img src="/figures/{{ f }}" alt="{{ f }}" style="max-width:100%"></p>{% endfor %}{% endif %}
+{% endif %}{% endblock %}

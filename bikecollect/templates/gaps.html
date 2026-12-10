@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>Gap review</h1>
+<p>Candidates are mapped discontinuities (a dead end within 30 m of another component), not proposed construction projects. {{ reviewed }} of {{ rows|length }} selected cases reviewed.</p>
+{% for pr, c in consistency.items() %}{% if c.rechecked %}<p class="small">Recheck consistency {{ pr }}: {{ c.same_status }} of {{ c.rechecked }} kept the same status (target 9 of 10).</p>{% endif %}{% endfor %}
+{% if not rows %}<div class="note">No candidates yet. Run <code>python -m bikecollect.analyse</code>.</div>{% endif %}
+<table><tr><th>City</th><th>Kind</th><th>Rank</th><th>Distance m</th><th>Components</th><th>Status</th><th>Evidence</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.city }}</td><td>{{ r.kind }}</td><td>{{ r.rank }}</td><td>{{ r.distance_m if r.distance_m is not none else '' }}</td><td>{{ r.component_a }}{{ ' / ' ~ r.component_b if r.component_b }}</td><td>{{ r.status }}</td><td>{{ r.evidence_url or '' }}</td><td><a href="/gaps/{{ r.candidate_id }}">review</a></td></tr>{% endfor %}</table>
+{% endblock %}

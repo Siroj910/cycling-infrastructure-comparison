@@ -70,13 +70,14 @@ def test_identical_raw_responses_are_flagged(conn):
     assert conn.execute("SELECT COUNT(*) FROM quality_events WHERE check_name = 'repeated_response'").fetchone()[0] == 1
 
 
-def test_queries_skip_snapshots_of_a_failed_pair_and_quarantined_duplicates(conn):
-    before = Qy.run_query(conn, "protection_share")
+def test_analysis_view_skips_snapshots_of_a_failed_pair_and_quarantined_duplicates(conn):
+    count = lambda: conn.execute("SELECT COUNT(*) FROM analysis_features").fetchone()[0]
+    before = count()
     clone_way(conn, 1, 2)
     Q.quarantine_duplicates(conn, run_id(conn))
-    assert Qy.run_query(conn, "protection_share") == before
+    assert count() == before
     conn.execute("UPDATE snapshots SET pair_valid = 0 WHERE city = 'Amsterdam'")
-    assert {r["city"] for r in Qy.run_query(conn, "protection_share")} == {"Copenhagen"}
+    assert {r["city"] for r in conn.execute("SELECT city FROM analysis_features")} == {"Copenhagen"}
 
 
 def test_old_database_is_upgraded_and_keeps_its_data(tmp_path, run):

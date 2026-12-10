@@ -11,3 +11,4 @@ esda>=2.5
 spreg>=1.4
 statsmodels>=0.14
 matplotlib>=3.8
+flask>=3.0

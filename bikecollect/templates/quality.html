@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Data quality and source freshness</h1>
+<h2>Invalid, duplicate and quarantined records by rule</h2>
+{% if quality %}<table><tr><th>Source</th><th>Rule</th><th>Severity</th><th>Records</th></tr>
+{% for r in quality %}<tr><td>{{ r.source }}</td><td>{{ r.rule }}</td><td>{{ r.severity }}</td><td>{{ r.records }}</td></tr>{% endfor %}</table>
+{% else %}<p>No failed checks or quarantined records for this run.</p>{% endif %}
+<h2>Source freshness and collection outcomes</h2>
+<table><tr><th>Snapshot</th><th>Endpoint</th><th>Requested (UTC)</th><th>Source timestamp</th><th>Age h</th><th>HTTP</th><th>Complete</th><th>Pair valid</th><th>Distinct way ids</th><th>Same-hash snapshots</th><th>Hash</th></tr>
+{% for r in freshness %}<tr><td>{{ r.snapshot_id }}</td><td>{{ r.endpoint }}</td><td>{{ r.request_utc }}</td><td>{{ r.source_ts }}</td><td>{{ r.source_age_h }}</td><td>{{ r.http_status }}</td><td>{{ 'yes' if r.complete else 'no' }}</td><td>{{ 'yes' if r.pair_valid else 'no' }}</td><td>{{ r.distinct_way_ids }}</td><td>{{ r.same_hash_count }}</td><td>{{ r.response_hash }}</td></tr>{% endfor %}</table>
+<p class="small">The freshness rule accepts a snapshot only if its source timestamp is at most 72 hours older than the request.</p>
+{% endblock %}

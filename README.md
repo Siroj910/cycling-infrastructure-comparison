@@ -40,8 +40,9 @@ does nothing.
 ## Queries, quality and review
 
 ```
-python -m bikecollect.query list                  # six stakeholder queries
-python -m bikecollect.query protection_share      # latest valid pair
+python -m bikecollect.query list                  # the six approved queries
+python -m bikecollect.query indicators            # latest valid pair
+python -m bikecollect.query save                  # all six -> results/queries/*.json
 python -m bikecollect.query record <snapshot_id> <osm_way_id>
 python -m bikecollect.review export               # facilities that need a human decision -> reviews/*.csv
 python -m bikecollect.review import <file.csv>
@@ -49,6 +50,17 @@ python -m bikecollect.review import <file.csv>
 
 Loading a run quarantines duplicate facilities and flags repeated responses. Queries and analysis read the
 `analysis_features` view: valid pairs only, quarantined facilities left out. Checkpoint notes are in `docs/checkpoints/`.
+
+## Dashboard and gap review
+
+```
+python -m bikecollect.load --all && python -m bikecollect.analyse     # fills the tables the dashboard reads
+python -m bikecollect.web                                           # http://127.0.0.1:5000
+```
+
+Pages: overview (four indicators and the spatial error result), cells, components with a map, data quality and
+source freshness, and gap review. A candidate gap is a mapped dead end within 30 m of another component; reviewing one
+is one form on its page. JSON for every query is at `/api/<query>`. See `docs/checkpoints/cp4.md`.
 
 ## Analysis
 

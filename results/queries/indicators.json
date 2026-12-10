@@ -1,0 +1,31 @@
+{
+ "collection_run": "20261210T122711Z",
+ "description": "1. The four indicators for both cities in the selected paired snapshot",
+ "processing_runs": [
+  "20261210T122711Z_Amsterdam_2_p_3a438000",
+  "20261210T122711Z_Copenhagen_2_p_3a438000"
+ ],
+ "query": "indicators",
+ "rows": [
+  {
+   "city": "Amsterdam",
+   "component_count": 235,
+   "connectivity_pct": 81.1,
+   "dead_end_rate_pct": 37.5,
+   "density_km_per_km2": 6.593,
+   "length_km": 421.96,
+   "protected_ratio_pct": 87.3,
+   "unknown_share_pct": 0.0
+  },
+  {
+   "city": "Copenhagen",
+   "component_count": 201,
+   "connectivity_pct": 94.4,
+   "dead_end_rate_pct": 36.3,
+   "density_km_per_km2": 5.932,
+   "length_km": 379.62,
+   "protected_ratio_pct": 91.4,
+   "unknown_share_pct": 0.0
+  }
+ ]
+}

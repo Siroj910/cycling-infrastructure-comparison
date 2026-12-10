@@ -1,0 +1,53 @@
+{
+ "collection_run": "20261210T122711Z",
+ "description": "5. Source freshness, collection outcomes, distinct source ids and repeated hashes",
+ "processing_runs": [
+  "20261210T122711Z_Amsterdam_2_p_3a438000",
+  "20261210T122711Z_Copenhagen_2_p_3a438000"
+ ],
+ "query": "source_freshness",
+ "rows": [
+  {
+   "city": "Amsterdam",
+   "complete": 1,
+   "distinct_way_ids": 7716,
+   "endpoint": "https://overpass-api.de/api/interpreter",
+   "http_status": 200,
+   "pair_valid": 0,
+   "request_utc": "2026-12-10T12:27:11Z",
+   "response_hash": "e0b6c1df202b",
+   "same_hash_count": 1,
+   "snapshot_id": "20261210T122711Z_Amsterdam_1",
+   "source_age_h": 0.02,
+   "source_ts": "2026-12-10T12:26:04Z"
+  },
+  {
+   "city": "Amsterdam",
+   "complete": 1,
+   "distinct_way_ids": 7716,
+   "endpoint": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "http_status": 200,
+   "pair_valid": 1,
+   "request_utc": "2026-12-10T12:32:57Z",
+   "response_hash": "fc28de29666b",
+   "same_hash_count": 1,
+   "snapshot_id": "20261210T122711Z_Amsterdam_2",
+   "source_age_h": 0.03,
+   "source_ts": "2026-12-10T12:31:08Z"
+  },
+  {
+   "city": "Copenhagen",
+   "complete": 1,
+   "distinct_way_ids": 4836,
+   "endpoint": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "http_status": 200,
+   "pair_valid": 1,
+   "request_utc": "2026-12-10T12:33:18Z",
+   "response_hash": "b0a4cdca980a",
+   "same_hash_count": 1,
+   "snapshot_id": "20261210T122711Z_Copenhagen_2",
+   "source_age_h": 0.02,
+   "source_ts": "2026-12-10T12:32:06Z"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cycling infrastructure comparison</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;margin:0;color:#222}
+nav{background:#1b3a57;padding:10px 24px}nav a{color:#fff;margin-right:18px;text-decoration:none}
+main{padding:18px 24px;max-width:1100px}
+table{border-collapse:collapse;margin:10px 0}th,td{border:1px solid #ccc;padding:4px 9px;text-align:left}th{background:#f1f4f7}
+.note{background:#fff7e0;border:1px solid #e6cf8a;padding:8px 12px;margin:10px 0}.err{background:#fde8e8;border:1px solid #e3a0a0;padding:8px 12px}
+.small{color:#666;font-size:13px}.grid td{width:52px;height:34px;text-align:center;font-size:11px}
+</style></head><body>
+<nav><a href="/{{ '?run=' ~ run if run }}">Overview</a><a href="/cells{{ '?run=' ~ run if run }}">Cells</a>
+<a href="/components{{ '?run=' ~ run if run }}">Components</a><a href="/quality{{ '?run=' ~ run if run }}">Data quality</a>
+<a href="/gaps{{ '?run=' ~ run if run }}">Gap review</a></nav>
+<main>
+{% if run %}<p class="small">Collection run {{ run }}{% if processing_runs %} · processing runs {{ processing_runs|join(', ') }}{% endif %}.
+Map data: OpenStreetMap contributors, <a href="https://www.openstreetmap.org/copyright">ODbL</a>. Mapped density and protection reflect OpenStreetMap tagging, not field checks.</p>{% endif %}
+{% block body %}{% endblock %}
+</main></body></html>

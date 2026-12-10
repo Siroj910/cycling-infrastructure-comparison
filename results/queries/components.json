@@ -1,0 +1,1871 @@
+{
+ "collection_run": "20261210T122711Z",
+ "description": "3. Disconnected components by core facility length",
+ "processing_runs": [
+  "20261210T122711Z_Amsterdam_2_p_3a438000",
+  "20261210T122711Z_Copenhagen_2_p_3a438000"
+ ],
+ "query": "components",
+ "rows": [
+  {
+   "city": "Amsterdam",
+   "component_id": 1,
+   "core_facility_km": 342.174,
+   "edges": 7993
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 2,
+   "core_facility_km": 60.729,
+   "edges": 1172
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 3,
+   "core_facility_km": 0.999,
+   "edges": 11
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 4,
+   "core_facility_km": 0.886,
+   "edges": 10
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 5,
+   "core_facility_km": 0.689,
+   "edges": 8
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 6,
+   "core_facility_km": 0.646,
+   "edges": 9
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 7,
+   "core_facility_km": 0.609,
+   "edges": 5
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 8,
+   "core_facility_km": 0.559,
+   "edges": 6
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 9,
+   "core_facility_km": 0.496,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 10,
+   "core_facility_km": 0.474,
+   "edges": 8
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 11,
+   "core_facility_km": 0.438,
+   "edges": 12
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 12,
+   "core_facility_km": 0.43,
+   "edges": 6
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 13,
+   "core_facility_km": 0.42,
+   "edges": 14
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 14,
+   "core_facility_km": 0.413,
+   "edges": 14
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 15,
+   "core_facility_km": 0.411,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 16,
+   "core_facility_km": 0.392,
+   "edges": 8
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 17,
+   "core_facility_km": 0.387,
+   "edges": 5
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 18,
+   "core_facility_km": 0.361,
+   "edges": 6
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 19,
+   "core_facility_km": 0.344,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 20,
+   "core_facility_km": 0.316,
+   "edges": 6
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 21,
+   "core_facility_km": 0.296,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 22,
+   "core_facility_km": 0.287,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 24,
+   "core_facility_km": 0.28,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 23,
+   "core_facility_km": 0.28,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 25,
+   "core_facility_km": 0.254,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 26,
+   "core_facility_km": 0.25,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 27,
+   "core_facility_km": 0.237,
+   "edges": 7
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 28,
+   "core_facility_km": 0.215,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 29,
+   "core_facility_km": 0.213,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 30,
+   "core_facility_km": 0.21,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 31,
+   "core_facility_km": 0.208,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 32,
+   "core_facility_km": 0.198,
+   "edges": 5
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 33,
+   "core_facility_km": 0.187,
+   "edges": 9
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 34,
+   "core_facility_km": 0.182,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 35,
+   "core_facility_km": 0.181,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 36,
+   "core_facility_km": 0.179,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 37,
+   "core_facility_km": 0.176,
+   "edges": 5
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 38,
+   "core_facility_km": 0.172,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 39,
+   "core_facility_km": 0.171,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 40,
+   "core_facility_km": 0.16,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 41,
+   "core_facility_km": 0.157,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 42,
+   "core_facility_km": 0.141,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 43,
+   "core_facility_km": 0.133,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 44,
+   "core_facility_km": 0.13,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 45,
+   "core_facility_km": 0.121,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 46,
+   "core_facility_km": 0.116,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 47,
+   "core_facility_km": 0.115,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 48,
+   "core_facility_km": 0.114,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 49,
+   "core_facility_km": 0.108,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 50,
+   "core_facility_km": 0.103,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 52,
+   "core_facility_km": 0.1,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 51,
+   "core_facility_km": 0.1,
+   "edges": 32
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 53,
+   "core_facility_km": 0.098,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 54,
+   "core_facility_km": 0.097,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 55,
+   "core_facility_km": 0.096,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 56,
+   "core_facility_km": 0.093,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 57,
+   "core_facility_km": 0.087,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 58,
+   "core_facility_km": 0.084,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 60,
+   "core_facility_km": 0.082,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 59,
+   "core_facility_km": 0.082,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 61,
+   "core_facility_km": 0.079,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 62,
+   "core_facility_km": 0.076,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 65,
+   "core_facility_km": 0.073,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 64,
+   "core_facility_km": 0.073,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 63,
+   "core_facility_km": 0.073,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 66,
+   "core_facility_km": 0.072,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 69,
+   "core_facility_km": 0.071,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 68,
+   "core_facility_km": 0.071,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 67,
+   "core_facility_km": 0.071,
+   "edges": 4
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 70,
+   "core_facility_km": 0.069,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 71,
+   "core_facility_km": 0.068,
+   "edges": 7
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 72,
+   "core_facility_km": 0.065,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 74,
+   "core_facility_km": 0.063,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 73,
+   "core_facility_km": 0.063,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 75,
+   "core_facility_km": 0.062,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 76,
+   "core_facility_km": 0.061,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 77,
+   "core_facility_km": 0.059,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 78,
+   "core_facility_km": 0.056,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 79,
+   "core_facility_km": 0.051,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 80,
+   "core_facility_km": 0.05,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 81,
+   "core_facility_km": 0.049,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 82,
+   "core_facility_km": 0.048,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 84,
+   "core_facility_km": 0.047,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 83,
+   "core_facility_km": 0.047,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 86,
+   "core_facility_km": 0.046,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 85,
+   "core_facility_km": 0.046,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 87,
+   "core_facility_km": 0.045,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 88,
+   "core_facility_km": 0.044,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 92,
+   "core_facility_km": 0.042,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 91,
+   "core_facility_km": 0.042,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 90,
+   "core_facility_km": 0.042,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 89,
+   "core_facility_km": 0.042,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 93,
+   "core_facility_km": 0.041,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 96,
+   "core_facility_km": 0.04,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 95,
+   "core_facility_km": 0.04,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 94,
+   "core_facility_km": 0.04,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 97,
+   "core_facility_km": 0.038,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 98,
+   "core_facility_km": 0.037,
+   "edges": 3
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 99,
+   "core_facility_km": 0.036,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 100,
+   "core_facility_km": 0.035,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 102,
+   "core_facility_km": 0.034,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 101,
+   "core_facility_km": 0.034,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 105,
+   "core_facility_km": 0.033,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 104,
+   "core_facility_km": 0.033,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 103,
+   "core_facility_km": 0.033,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 107,
+   "core_facility_km": 0.03,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 106,
+   "core_facility_km": 0.03,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 108,
+   "core_facility_km": 0.029,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 110,
+   "core_facility_km": 0.028,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 109,
+   "core_facility_km": 0.028,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 111,
+   "core_facility_km": 0.026,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 113,
+   "core_facility_km": 0.025,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 112,
+   "core_facility_km": 0.025,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 115,
+   "core_facility_km": 0.023,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 114,
+   "core_facility_km": 0.023,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 117,
+   "core_facility_km": 0.022,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 116,
+   "core_facility_km": 0.022,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 118,
+   "core_facility_km": 0.021,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 120,
+   "core_facility_km": 0.019,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 119,
+   "core_facility_km": 0.019,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 123,
+   "core_facility_km": 0.017,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 122,
+   "core_facility_km": 0.017,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 121,
+   "core_facility_km": 0.017,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 127,
+   "core_facility_km": 0.016,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 126,
+   "core_facility_km": 0.016,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 125,
+   "core_facility_km": 0.016,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 124,
+   "core_facility_km": 0.016,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 132,
+   "core_facility_km": 0.015,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 131,
+   "core_facility_km": 0.015,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 130,
+   "core_facility_km": 0.015,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 129,
+   "core_facility_km": 0.015,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 128,
+   "core_facility_km": 0.015,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 139,
+   "core_facility_km": 0.014,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 138,
+   "core_facility_km": 0.014,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 137,
+   "core_facility_km": 0.014,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 136,
+   "core_facility_km": 0.014,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 135,
+   "core_facility_km": 0.014,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 134,
+   "core_facility_km": 0.014,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 133,
+   "core_facility_km": 0.014,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 147,
+   "core_facility_km": 0.013,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 146,
+   "core_facility_km": 0.013,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 145,
+   "core_facility_km": 0.013,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 144,
+   "core_facility_km": 0.013,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 143,
+   "core_facility_km": 0.013,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 142,
+   "core_facility_km": 0.013,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 141,
+   "core_facility_km": 0.013,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 140,
+   "core_facility_km": 0.013,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 153,
+   "core_facility_km": 0.012,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 152,
+   "core_facility_km": 0.012,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 151,
+   "core_facility_km": 0.012,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 150,
+   "core_facility_km": 0.012,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 149,
+   "core_facility_km": 0.012,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 148,
+   "core_facility_km": 0.012,
+   "edges": 2
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 156,
+   "core_facility_km": 0.011,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 155,
+   "core_facility_km": 0.011,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 154,
+   "core_facility_km": 0.011,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 159,
+   "core_facility_km": 0.01,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 158,
+   "core_facility_km": 0.01,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 157,
+   "core_facility_km": 0.01,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 161,
+   "core_facility_km": 0.008,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 160,
+   "core_facility_km": 0.008,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 164,
+   "core_facility_km": 0.006,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 163,
+   "core_facility_km": 0.006,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 162,
+   "core_facility_km": 0.006,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 167,
+   "core_facility_km": 0.005,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 166,
+   "core_facility_km": 0.005,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 165,
+   "core_facility_km": 0.005,
+   "edges": 1
+  },
+  {
+   "city": "Amsterdam",
+   "component_id": 168,
+   "core_facility_km": 0.003,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 1,
+   "core_facility_km": 358.201,
+   "edges": 5461
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 2,
+   "core_facility_km": 1.469,
+   "edges": 14
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 3,
+   "core_facility_km": 1.358,
+   "edges": 11
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 4,
+   "core_facility_km": 1.232,
+   "edges": 29
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 5,
+   "core_facility_km": 1.067,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 6,
+   "core_facility_km": 1.007,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 7,
+   "core_facility_km": 0.91,
+   "edges": 8
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 8,
+   "core_facility_km": 0.773,
+   "edges": 4
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 9,
+   "core_facility_km": 0.698,
+   "edges": 6
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 10,
+   "core_facility_km": 0.535,
+   "edges": 18
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 11,
+   "core_facility_km": 0.479,
+   "edges": 7
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 12,
+   "core_facility_km": 0.45,
+   "edges": 7
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 13,
+   "core_facility_km": 0.418,
+   "edges": 9
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 14,
+   "core_facility_km": 0.402,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 15,
+   "core_facility_km": 0.389,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 16,
+   "core_facility_km": 0.376,
+   "edges": 5
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 18,
+   "core_facility_km": 0.351,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 17,
+   "core_facility_km": 0.351,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 19,
+   "core_facility_km": 0.332,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 20,
+   "core_facility_km": 0.318,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 21,
+   "core_facility_km": 0.282,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 22,
+   "core_facility_km": 0.279,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 23,
+   "core_facility_km": 0.244,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 24,
+   "core_facility_km": 0.231,
+   "edges": 7
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 25,
+   "core_facility_km": 0.23,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 26,
+   "core_facility_km": 0.226,
+   "edges": 5
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 27,
+   "core_facility_km": 0.22,
+   "edges": 13
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 28,
+   "core_facility_km": 0.207,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 29,
+   "core_facility_km": 0.205,
+   "edges": 5
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 30,
+   "core_facility_km": 0.199,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 31,
+   "core_facility_km": 0.198,
+   "edges": 4
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 32,
+   "core_facility_km": 0.185,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 33,
+   "core_facility_km": 0.183,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 34,
+   "core_facility_km": 0.182,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 35,
+   "core_facility_km": 0.18,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 36,
+   "core_facility_km": 0.166,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 37,
+   "core_facility_km": 0.163,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 38,
+   "core_facility_km": 0.162,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 39,
+   "core_facility_km": 0.153,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 40,
+   "core_facility_km": 0.149,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 41,
+   "core_facility_km": 0.144,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 42,
+   "core_facility_km": 0.117,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 43,
+   "core_facility_km": 0.113,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 44,
+   "core_facility_km": 0.102,
+   "edges": 4
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 45,
+   "core_facility_km": 0.099,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 47,
+   "core_facility_km": 0.097,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 46,
+   "core_facility_km": 0.097,
+   "edges": 6
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 48,
+   "core_facility_km": 0.095,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 49,
+   "core_facility_km": 0.092,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 50,
+   "core_facility_km": 0.09,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 52,
+   "core_facility_km": 0.089,
+   "edges": 4
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 51,
+   "core_facility_km": 0.089,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 53,
+   "core_facility_km": 0.088,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 54,
+   "core_facility_km": 0.087,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 55,
+   "core_facility_km": 0.086,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 57,
+   "core_facility_km": 0.085,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 56,
+   "core_facility_km": 0.085,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 58,
+   "core_facility_km": 0.084,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 60,
+   "core_facility_km": 0.081,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 59,
+   "core_facility_km": 0.081,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 61,
+   "core_facility_km": 0.077,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 62,
+   "core_facility_km": 0.076,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 63,
+   "core_facility_km": 0.073,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 64,
+   "core_facility_km": 0.071,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 66,
+   "core_facility_km": 0.07,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 65,
+   "core_facility_km": 0.07,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 68,
+   "core_facility_km": 0.069,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 67,
+   "core_facility_km": 0.069,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 69,
+   "core_facility_km": 0.065,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 70,
+   "core_facility_km": 0.064,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 71,
+   "core_facility_km": 0.063,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 72,
+   "core_facility_km": 0.058,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 73,
+   "core_facility_km": 0.055,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 74,
+   "core_facility_km": 0.053,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 76,
+   "core_facility_km": 0.052,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 75,
+   "core_facility_km": 0.052,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 77,
+   "core_facility_km": 0.051,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 78,
+   "core_facility_km": 0.05,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 79,
+   "core_facility_km": 0.049,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 80,
+   "core_facility_km": 0.045,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 81,
+   "core_facility_km": 0.044,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 82,
+   "core_facility_km": 0.041,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 83,
+   "core_facility_km": 0.04,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 84,
+   "core_facility_km": 0.039,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 86,
+   "core_facility_km": 0.038,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 85,
+   "core_facility_km": 0.038,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 88,
+   "core_facility_km": 0.037,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 87,
+   "core_facility_km": 0.037,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 90,
+   "core_facility_km": 0.036,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 89,
+   "core_facility_km": 0.036,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 93,
+   "core_facility_km": 0.033,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 92,
+   "core_facility_km": 0.033,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 91,
+   "core_facility_km": 0.033,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 98,
+   "core_facility_km": 0.032,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 97,
+   "core_facility_km": 0.032,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 96,
+   "core_facility_km": 0.032,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 95,
+   "core_facility_km": 0.032,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 94,
+   "core_facility_km": 0.032,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 101,
+   "core_facility_km": 0.031,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 100,
+   "core_facility_km": 0.031,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 99,
+   "core_facility_km": 0.031,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 102,
+   "core_facility_km": 0.029,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 104,
+   "core_facility_km": 0.027,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 103,
+   "core_facility_km": 0.027,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 106,
+   "core_facility_km": 0.026,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 105,
+   "core_facility_km": 0.026,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 107,
+   "core_facility_km": 0.025,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 111,
+   "core_facility_km": 0.024,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 110,
+   "core_facility_km": 0.024,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 109,
+   "core_facility_km": 0.024,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 108,
+   "core_facility_km": 0.024,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 113,
+   "core_facility_km": 0.023,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 112,
+   "core_facility_km": 0.023,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 115,
+   "core_facility_km": 0.02,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 114,
+   "core_facility_km": 0.02,
+   "edges": 4
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 116,
+   "core_facility_km": 0.019,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 118,
+   "core_facility_km": 0.018,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 117,
+   "core_facility_km": 0.018,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 119,
+   "core_facility_km": 0.015,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 121,
+   "core_facility_km": 0.012,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 120,
+   "core_facility_km": 0.012,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 125,
+   "core_facility_km": 0.011,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 124,
+   "core_facility_km": 0.011,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 123,
+   "core_facility_km": 0.011,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 122,
+   "core_facility_km": 0.011,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 127,
+   "core_facility_km": 0.01,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 126,
+   "core_facility_km": 0.01,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 129,
+   "core_facility_km": 0.009,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 128,
+   "core_facility_km": 0.009,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 132,
+   "core_facility_km": 0.008,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 131,
+   "core_facility_km": 0.008,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 130,
+   "core_facility_km": 0.008,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 133,
+   "core_facility_km": 0.007,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 135,
+   "core_facility_km": 0.006,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 134,
+   "core_facility_km": 0.006,
+   "edges": 3
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 136,
+   "core_facility_km": 0.005,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 139,
+   "core_facility_km": 0.004,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 138,
+   "core_facility_km": 0.004,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 137,
+   "core_facility_km": 0.004,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 140,
+   "core_facility_km": 0.003,
+   "edges": 1
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 142,
+   "core_facility_km": 0.002,
+   "edges": 2
+  },
+  {
+   "city": "Copenhagen",
+   "component_id": 141,
+   "core_facility_km": 0.002,
+   "edges": 1
+  }
+ ]
+}

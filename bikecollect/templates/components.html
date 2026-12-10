@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Network components</h1>
+{% for c in cities %}<h2>{{ c }}</h2>
+{% if rows %}<p><img src="/map/{{ c }}.svg{{ '?run=' ~ run if run }}" alt="component map {{ c }}" style="max-width:520px"></p>{% endif %}
+<table><tr><th>Component</th><th>Edges</th><th>Core facility km</th></tr>
+{% for r in rows if r.city == c %}{% if loop.index <= 15 %}<tr><td>{{ r.component_id }}</td><td>{{ r.edges }}</td><td>{{ r.core_facility_km }}</td></tr>{% endif %}{% endfor %}</table>
+{% endfor %}
+{% if not rows %}<div class="note">No components yet. Run the analysis first.</div>{% endif %}
+<p class="small">Showing the 15 largest per city by core facility length. A component touching the outer collection boundary is not evidence of a gap.</p>
+{% endblock %}

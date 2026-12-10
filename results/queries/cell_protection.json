@@ -1,0 +1,1163 @@
+{
+ "collection_run": "20261210T122711Z",
+ "description": "2. Protection share, bounds and unknown coverage per 1 km cell",
+ "processing_runs": [
+  "20261210T122711Z_Amsterdam_2_p_3a438000",
+  "20261210T122711Z_Copenhagen_2_p_3a438000"
+ ],
+ "query": "cell_protection",
+ "rows": [
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 0,
+   "city": "Amsterdam",
+   "length_km": 4.674,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 92.9,
+   "bound_low_pct": 92.9,
+   "cell_id": 1,
+   "city": "Amsterdam",
+   "length_km": 7.302,
+   "protected_ratio_pct": 92.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 82.8,
+   "bound_low_pct": 82.8,
+   "cell_id": 2,
+   "city": "Amsterdam",
+   "length_km": 4.609,
+   "protected_ratio_pct": 82.8,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.0,
+   "bound_low_pct": 99.0,
+   "cell_id": 3,
+   "city": "Amsterdam",
+   "length_km": 6.794,
+   "protected_ratio_pct": 99.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 87.3,
+   "bound_low_pct": 87.3,
+   "cell_id": 4,
+   "city": "Amsterdam",
+   "length_km": 7.962,
+   "protected_ratio_pct": 87.3,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.5,
+   "bound_low_pct": 99.5,
+   "cell_id": 5,
+   "city": "Amsterdam",
+   "length_km": 9.261,
+   "protected_ratio_pct": 99.5,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.4,
+   "bound_low_pct": 99.4,
+   "cell_id": 6,
+   "city": "Amsterdam",
+   "length_km": 5.078,
+   "protected_ratio_pct": 99.4,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 91.1,
+   "bound_low_pct": 91.1,
+   "cell_id": 7,
+   "city": "Amsterdam",
+   "length_km": 5.204,
+   "protected_ratio_pct": 91.1,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.4,
+   "bound_low_pct": 99.4,
+   "cell_id": 8,
+   "city": "Amsterdam",
+   "length_km": 5.714,
+   "protected_ratio_pct": 99.4,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 76.9,
+   "bound_low_pct": 76.9,
+   "cell_id": 9,
+   "city": "Amsterdam",
+   "length_km": 7.581,
+   "protected_ratio_pct": 76.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 74.9,
+   "bound_low_pct": 74.9,
+   "cell_id": 10,
+   "city": "Amsterdam",
+   "length_km": 9.384,
+   "protected_ratio_pct": 74.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 82.2,
+   "bound_low_pct": 82.2,
+   "cell_id": 11,
+   "city": "Amsterdam",
+   "length_km": 11.693,
+   "protected_ratio_pct": 82.2,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 67.0,
+   "bound_low_pct": 67.0,
+   "cell_id": 12,
+   "city": "Amsterdam",
+   "length_km": 9.111,
+   "protected_ratio_pct": 67.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 91.0,
+   "bound_low_pct": 91.0,
+   "cell_id": 13,
+   "city": "Amsterdam",
+   "length_km": 11.268,
+   "protected_ratio_pct": 91.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 95.3,
+   "bound_low_pct": 95.3,
+   "cell_id": 14,
+   "city": "Amsterdam",
+   "length_km": 10.669,
+   "protected_ratio_pct": 95.3,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 96.6,
+   "bound_low_pct": 96.6,
+   "cell_id": 15,
+   "city": "Amsterdam",
+   "length_km": 7.008,
+   "protected_ratio_pct": 96.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 16,
+   "city": "Amsterdam",
+   "length_km": 10.602,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 93.6,
+   "bound_low_pct": 93.6,
+   "cell_id": 17,
+   "city": "Amsterdam",
+   "length_km": 7.355,
+   "protected_ratio_pct": 93.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 66.9,
+   "bound_low_pct": 66.9,
+   "cell_id": 18,
+   "city": "Amsterdam",
+   "length_km": 6.498,
+   "protected_ratio_pct": 66.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 73.6,
+   "bound_low_pct": 73.6,
+   "cell_id": 19,
+   "city": "Amsterdam",
+   "length_km": 12.481,
+   "protected_ratio_pct": 73.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 62.9,
+   "bound_low_pct": 62.9,
+   "cell_id": 20,
+   "city": "Amsterdam",
+   "length_km": 9.221,
+   "protected_ratio_pct": 62.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 72.0,
+   "bound_low_pct": 72.0,
+   "cell_id": 21,
+   "city": "Amsterdam",
+   "length_km": 12.635,
+   "protected_ratio_pct": 72.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 83.3,
+   "bound_low_pct": 83.3,
+   "cell_id": 22,
+   "city": "Amsterdam",
+   "length_km": 6.969,
+   "protected_ratio_pct": 83.3,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 96.7,
+   "bound_low_pct": 96.7,
+   "cell_id": 23,
+   "city": "Amsterdam",
+   "length_km": 6.76,
+   "protected_ratio_pct": 96.7,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 98.1,
+   "bound_low_pct": 98.1,
+   "cell_id": 24,
+   "city": "Amsterdam",
+   "length_km": 8.024,
+   "protected_ratio_pct": 98.1,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 92.2,
+   "bound_low_pct": 92.2,
+   "cell_id": 25,
+   "city": "Amsterdam",
+   "length_km": 8.014,
+   "protected_ratio_pct": 92.2,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 76.5,
+   "bound_low_pct": 76.5,
+   "cell_id": 26,
+   "city": "Amsterdam",
+   "length_km": 10.452,
+   "protected_ratio_pct": 76.5,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 62.5,
+   "bound_low_pct": 62.2,
+   "cell_id": 27,
+   "city": "Amsterdam",
+   "length_km": 4.716,
+   "protected_ratio_pct": 62.4,
+   "unknown_pct": 0.33
+  },
+  {
+   "bound_high_pct": 67.2,
+   "bound_low_pct": 67.2,
+   "cell_id": 28,
+   "city": "Amsterdam",
+   "length_km": 7.088,
+   "protected_ratio_pct": 67.2,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 81.8,
+   "bound_low_pct": 81.8,
+   "cell_id": 29,
+   "city": "Amsterdam",
+   "length_km": 7.5,
+   "protected_ratio_pct": 81.8,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 93.6,
+   "bound_low_pct": 93.6,
+   "cell_id": 30,
+   "city": "Amsterdam",
+   "length_km": 9.478,
+   "protected_ratio_pct": 93.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 91.1,
+   "bound_low_pct": 91.1,
+   "cell_id": 31,
+   "city": "Amsterdam",
+   "length_km": 7.443,
+   "protected_ratio_pct": 91.1,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 96.0,
+   "bound_low_pct": 96.0,
+   "cell_id": 32,
+   "city": "Amsterdam",
+   "length_km": 9.703,
+   "protected_ratio_pct": 96.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.8,
+   "bound_low_pct": 99.8,
+   "cell_id": 33,
+   "city": "Amsterdam",
+   "length_km": 9.169,
+   "protected_ratio_pct": 99.8,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 80.5,
+   "bound_low_pct": 80.5,
+   "cell_id": 34,
+   "city": "Amsterdam",
+   "length_km": 7.173,
+   "protected_ratio_pct": 80.5,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 54.4,
+   "bound_low_pct": 54.4,
+   "cell_id": 35,
+   "city": "Amsterdam",
+   "length_km": 4.74,
+   "protected_ratio_pct": 54.4,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 81.0,
+   "bound_low_pct": 81.0,
+   "cell_id": 36,
+   "city": "Amsterdam",
+   "length_km": 6.837,
+   "protected_ratio_pct": 81.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 71.2,
+   "bound_low_pct": 71.2,
+   "cell_id": 37,
+   "city": "Amsterdam",
+   "length_km": 2.936,
+   "protected_ratio_pct": 71.2,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 94.1,
+   "bound_low_pct": 94.1,
+   "cell_id": 38,
+   "city": "Amsterdam",
+   "length_km": 4.773,
+   "protected_ratio_pct": 94.1,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 93.7,
+   "bound_low_pct": 93.7,
+   "cell_id": 39,
+   "city": "Amsterdam",
+   "length_km": 2.393,
+   "protected_ratio_pct": 93.7,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 98.5,
+   "bound_low_pct": 98.5,
+   "cell_id": 40,
+   "city": "Amsterdam",
+   "length_km": 10.235,
+   "protected_ratio_pct": 98.5,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 41,
+   "city": "Amsterdam",
+   "length_km": 3.322,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 87.0,
+   "bound_low_pct": 87.0,
+   "cell_id": 42,
+   "city": "Amsterdam",
+   "length_km": 3.032,
+   "protected_ratio_pct": 87.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 85.9,
+   "bound_low_pct": 85.9,
+   "cell_id": 43,
+   "city": "Amsterdam",
+   "length_km": 6.934,
+   "protected_ratio_pct": 85.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 44,
+   "city": "Amsterdam",
+   "length_km": 3.693,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 95.3,
+   "bound_low_pct": 95.3,
+   "cell_id": 45,
+   "city": "Amsterdam",
+   "length_km": 8.251,
+   "protected_ratio_pct": 95.3,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 76.8,
+   "bound_low_pct": 76.8,
+   "cell_id": 46,
+   "city": "Amsterdam",
+   "length_km": 3.343,
+   "protected_ratio_pct": 76.8,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 47,
+   "city": "Amsterdam",
+   "length_km": 0.717,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 98.2,
+   "bound_low_pct": 98.2,
+   "cell_id": 48,
+   "city": "Amsterdam",
+   "length_km": 5.429,
+   "protected_ratio_pct": 98.2,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 94.7,
+   "bound_low_pct": 94.7,
+   "cell_id": 49,
+   "city": "Amsterdam",
+   "length_km": 6.156,
+   "protected_ratio_pct": 94.7,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 92.1,
+   "bound_low_pct": 92.1,
+   "cell_id": 50,
+   "city": "Amsterdam",
+   "length_km": 5.853,
+   "protected_ratio_pct": 92.1,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 95.4,
+   "bound_low_pct": 95.4,
+   "cell_id": 51,
+   "city": "Amsterdam",
+   "length_km": 0.954,
+   "protected_ratio_pct": 95.4,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 69.0,
+   "bound_low_pct": 69.0,
+   "cell_id": 52,
+   "city": "Amsterdam",
+   "length_km": 6.11,
+   "protected_ratio_pct": 69.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 83.0,
+   "bound_low_pct": 83.0,
+   "cell_id": 53,
+   "city": "Amsterdam",
+   "length_km": 7.813,
+   "protected_ratio_pct": 83.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 92.9,
+   "bound_low_pct": 92.9,
+   "cell_id": 54,
+   "city": "Amsterdam",
+   "length_km": 6.578,
+   "protected_ratio_pct": 92.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 96.0,
+   "bound_low_pct": 96.0,
+   "cell_id": 55,
+   "city": "Amsterdam",
+   "length_km": 7.959,
+   "protected_ratio_pct": 96.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 56,
+   "city": "Amsterdam",
+   "length_km": 3.164,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 57,
+   "city": "Amsterdam",
+   "length_km": 2.678,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 58,
+   "city": "Amsterdam",
+   "length_km": 0.574,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 91.9,
+   "bound_low_pct": 91.9,
+   "cell_id": 59,
+   "city": "Amsterdam",
+   "length_km": 2.115,
+   "protected_ratio_pct": 91.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 60,
+   "city": "Amsterdam",
+   "length_km": 5.098,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 96.6,
+   "bound_low_pct": 96.6,
+   "cell_id": 61,
+   "city": "Amsterdam",
+   "length_km": 7.216,
+   "protected_ratio_pct": 96.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 80.7,
+   "bound_low_pct": 80.7,
+   "cell_id": 62,
+   "city": "Amsterdam",
+   "length_km": 5.003,
+   "protected_ratio_pct": 80.7,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 63,
+   "city": "Amsterdam",
+   "length_km": 3.456,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 0,
+   "city": "Copenhagen",
+   "length_km": 2.495,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 96.8,
+   "bound_low_pct": 96.8,
+   "cell_id": 1,
+   "city": "Copenhagen",
+   "length_km": 2.997,
+   "protected_ratio_pct": 96.8,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.0,
+   "bound_low_pct": 99.0,
+   "cell_id": 2,
+   "city": "Copenhagen",
+   "length_km": 6.454,
+   "protected_ratio_pct": 99.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 3,
+   "city": "Copenhagen",
+   "length_km": 3.574,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 98.9,
+   "bound_low_pct": 98.9,
+   "cell_id": 4,
+   "city": "Copenhagen",
+   "length_km": 8.733,
+   "protected_ratio_pct": 98.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 86.1,
+   "bound_low_pct": 86.1,
+   "cell_id": 5,
+   "city": "Copenhagen",
+   "length_km": 7.526,
+   "protected_ratio_pct": 86.1,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 66.5,
+   "bound_low_pct": 66.5,
+   "cell_id": 6,
+   "city": "Copenhagen",
+   "length_km": 2.445,
+   "protected_ratio_pct": 66.5,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 66.6,
+   "bound_low_pct": 66.6,
+   "cell_id": 7,
+   "city": "Copenhagen",
+   "length_km": 2.03,
+   "protected_ratio_pct": 66.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 89.0,
+   "bound_low_pct": 89.0,
+   "cell_id": 8,
+   "city": "Copenhagen",
+   "length_km": 10.747,
+   "protected_ratio_pct": 89.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 96.9,
+   "bound_low_pct": 96.9,
+   "cell_id": 9,
+   "city": "Copenhagen",
+   "length_km": 7.903,
+   "protected_ratio_pct": 96.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.6,
+   "bound_low_pct": 99.6,
+   "cell_id": 10,
+   "city": "Copenhagen",
+   "length_km": 10.105,
+   "protected_ratio_pct": 99.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.6,
+   "bound_low_pct": 99.6,
+   "cell_id": 11,
+   "city": "Copenhagen",
+   "length_km": 6.9,
+   "protected_ratio_pct": 99.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 12,
+   "city": "Copenhagen",
+   "length_km": 7.175,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 13,
+   "city": "Copenhagen",
+   "length_km": 8.617,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.6,
+   "bound_low_pct": 99.6,
+   "cell_id": 14,
+   "city": "Copenhagen",
+   "length_km": 3.922,
+   "protected_ratio_pct": 99.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 56.0,
+   "bound_low_pct": 56.0,
+   "cell_id": 15,
+   "city": "Copenhagen",
+   "length_km": 3.332,
+   "protected_ratio_pct": 56.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 89.2,
+   "bound_low_pct": 89.2,
+   "cell_id": 16,
+   "city": "Copenhagen",
+   "length_km": 5.349,
+   "protected_ratio_pct": 89.2,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 95.8,
+   "bound_low_pct": 95.8,
+   "cell_id": 17,
+   "city": "Copenhagen",
+   "length_km": 5.341,
+   "protected_ratio_pct": 95.8,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 97.0,
+   "bound_low_pct": 97.0,
+   "cell_id": 18,
+   "city": "Copenhagen",
+   "length_km": 6.208,
+   "protected_ratio_pct": 97.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 95.7,
+   "bound_low_pct": 95.7,
+   "cell_id": 19,
+   "city": "Copenhagen",
+   "length_km": 8.362,
+   "protected_ratio_pct": 95.7,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 95.3,
+   "bound_low_pct": 95.3,
+   "cell_id": 20,
+   "city": "Copenhagen",
+   "length_km": 9.31,
+   "protected_ratio_pct": 95.3,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.5,
+   "bound_low_pct": 99.5,
+   "cell_id": 21,
+   "city": "Copenhagen",
+   "length_km": 7.416,
+   "protected_ratio_pct": 99.5,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 93.1,
+   "bound_low_pct": 93.1,
+   "cell_id": 22,
+   "city": "Copenhagen",
+   "length_km": 5.173,
+   "protected_ratio_pct": 93.1,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 94.9,
+   "bound_low_pct": 94.9,
+   "cell_id": 23,
+   "city": "Copenhagen",
+   "length_km": 5.667,
+   "protected_ratio_pct": 94.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 90.9,
+   "bound_low_pct": 90.9,
+   "cell_id": 24,
+   "city": "Copenhagen",
+   "length_km": 4.834,
+   "protected_ratio_pct": 90.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 98.6,
+   "bound_low_pct": 98.6,
+   "cell_id": 25,
+   "city": "Copenhagen",
+   "length_km": 3.077,
+   "protected_ratio_pct": 98.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 96.2,
+   "bound_low_pct": 96.2,
+   "cell_id": 26,
+   "city": "Copenhagen",
+   "length_km": 5.851,
+   "protected_ratio_pct": 96.2,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 90.5,
+   "bound_low_pct": 90.5,
+   "cell_id": 27,
+   "city": "Copenhagen",
+   "length_km": 9.549,
+   "protected_ratio_pct": 90.5,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 87.6,
+   "bound_low_pct": 87.6,
+   "cell_id": 28,
+   "city": "Copenhagen",
+   "length_km": 10.946,
+   "protected_ratio_pct": 87.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 91.2,
+   "bound_low_pct": 91.2,
+   "cell_id": 29,
+   "city": "Copenhagen",
+   "length_km": 6.626,
+   "protected_ratio_pct": 91.2,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 98.1,
+   "bound_low_pct": 98.1,
+   "cell_id": 30,
+   "city": "Copenhagen",
+   "length_km": 4.607,
+   "protected_ratio_pct": 98.1,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 31,
+   "city": "Copenhagen",
+   "length_km": 3.104,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.0,
+   "bound_low_pct": 99.0,
+   "cell_id": 32,
+   "city": "Copenhagen",
+   "length_km": 7.327,
+   "protected_ratio_pct": 99.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 88.9,
+   "bound_low_pct": 88.9,
+   "cell_id": 33,
+   "city": "Copenhagen",
+   "length_km": 7.734,
+   "protected_ratio_pct": 88.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 81.9,
+   "bound_low_pct": 81.9,
+   "cell_id": 34,
+   "city": "Copenhagen",
+   "length_km": 6.883,
+   "protected_ratio_pct": 81.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 83.6,
+   "bound_low_pct": 83.6,
+   "cell_id": 35,
+   "city": "Copenhagen",
+   "length_km": 10.181,
+   "protected_ratio_pct": 83.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 75.7,
+   "bound_low_pct": 75.7,
+   "cell_id": 36,
+   "city": "Copenhagen",
+   "length_km": 6.326,
+   "protected_ratio_pct": 75.7,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 84.7,
+   "bound_low_pct": 84.7,
+   "cell_id": 37,
+   "city": "Copenhagen",
+   "length_km": 5.076,
+   "protected_ratio_pct": 84.7,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 53.7,
+   "bound_low_pct": 53.7,
+   "cell_id": 38,
+   "city": "Copenhagen",
+   "length_km": 4.25,
+   "protected_ratio_pct": 53.7,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 39,
+   "city": "Copenhagen",
+   "length_km": 2.036,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 79.6,
+   "bound_low_pct": 79.6,
+   "cell_id": 40,
+   "city": "Copenhagen",
+   "length_km": 6.08,
+   "protected_ratio_pct": 79.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 91.8,
+   "bound_low_pct": 91.8,
+   "cell_id": 41,
+   "city": "Copenhagen",
+   "length_km": 3.495,
+   "protected_ratio_pct": 91.8,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 93.6,
+   "bound_low_pct": 93.6,
+   "cell_id": 42,
+   "city": "Copenhagen",
+   "length_km": 8.525,
+   "protected_ratio_pct": 93.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 78.8,
+   "bound_low_pct": 78.8,
+   "cell_id": 43,
+   "city": "Copenhagen",
+   "length_km": 8.4,
+   "protected_ratio_pct": 78.8,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 95.6,
+   "bound_low_pct": 95.6,
+   "cell_id": 44,
+   "city": "Copenhagen",
+   "length_km": 7.392,
+   "protected_ratio_pct": 95.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 91.4,
+   "bound_low_pct": 91.4,
+   "cell_id": 45,
+   "city": "Copenhagen",
+   "length_km": 5.784,
+   "protected_ratio_pct": 91.4,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 53.6,
+   "bound_low_pct": 53.6,
+   "cell_id": 46,
+   "city": "Copenhagen",
+   "length_km": 0.835,
+   "protected_ratio_pct": 53.6,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 47,
+   "city": "Copenhagen",
+   "length_km": 0.148,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 94.5,
+   "bound_low_pct": 94.5,
+   "cell_id": 48,
+   "city": "Copenhagen",
+   "length_km": 5.641,
+   "protected_ratio_pct": 94.5,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 93.7,
+   "bound_low_pct": 93.7,
+   "cell_id": 49,
+   "city": "Copenhagen",
+   "length_km": 6.49,
+   "protected_ratio_pct": 93.7,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 84.8,
+   "bound_low_pct": 84.8,
+   "cell_id": 50,
+   "city": "Copenhagen",
+   "length_km": 8.307,
+   "protected_ratio_pct": 84.8,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 94.5,
+   "bound_low_pct": 94.5,
+   "cell_id": 51,
+   "city": "Copenhagen",
+   "length_km": 11.445,
+   "protected_ratio_pct": 94.5,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 85.1,
+   "bound_low_pct": 85.1,
+   "cell_id": 52,
+   "city": "Copenhagen",
+   "length_km": 6.66,
+   "protected_ratio_pct": 85.1,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 82.9,
+   "bound_low_pct": 82.9,
+   "cell_id": 53,
+   "city": "Copenhagen",
+   "length_km": 7.835,
+   "protected_ratio_pct": 82.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": null,
+   "bound_low_pct": null,
+   "cell_id": 54,
+   "city": "Copenhagen",
+   "length_km": 0.0,
+   "protected_ratio_pct": null,
+   "unknown_pct": null
+  },
+  {
+   "bound_high_pct": null,
+   "bound_low_pct": null,
+   "cell_id": 55,
+   "city": "Copenhagen",
+   "length_km": 0.0,
+   "protected_ratio_pct": null,
+   "unknown_pct": null
+  },
+  {
+   "bound_high_pct": 98.4,
+   "bound_low_pct": 98.4,
+   "cell_id": 56,
+   "city": "Copenhagen",
+   "length_km": 5.456,
+   "protected_ratio_pct": 98.4,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 99.3,
+   "bound_low_pct": 99.3,
+   "cell_id": 57,
+   "city": "Copenhagen",
+   "length_km": 6.078,
+   "protected_ratio_pct": 99.3,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 98.3,
+   "bound_low_pct": 98.3,
+   "cell_id": 58,
+   "city": "Copenhagen",
+   "length_km": 8.252,
+   "protected_ratio_pct": 98.3,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 96.9,
+   "bound_low_pct": 96.9,
+   "cell_id": 59,
+   "city": "Copenhagen",
+   "length_km": 8.517,
+   "protected_ratio_pct": 96.9,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 83.4,
+   "bound_low_pct": 83.4,
+   "cell_id": 60,
+   "city": "Copenhagen",
+   "length_km": 9.967,
+   "protected_ratio_pct": 83.4,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 94.1,
+   "bound_low_pct": 94.1,
+   "cell_id": 61,
+   "city": "Copenhagen",
+   "length_km": 7.932,
+   "protected_ratio_pct": 94.1,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 62,
+   "city": "Copenhagen",
+   "length_km": 0.107,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  },
+  {
+   "bound_high_pct": 100.0,
+   "bound_low_pct": 100.0,
+   "cell_id": 63,
+   "city": "Copenhagen",
+   "length_km": 0.079,
+   "protected_ratio_pct": 100.0,
+   "unknown_pct": 0.0
+  }
+ ]
+}

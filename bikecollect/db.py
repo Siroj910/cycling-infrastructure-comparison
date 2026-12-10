@@ -17,7 +17,7 @@ snapshots in data/ with `python -m bikecollect.load --all`.
 import os, sqlite3
 
 DEFAULT_DB = os.path.join("data", "bikecollect.sqlite")
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS provenance (
@@ -206,6 +206,54 @@ CREATE TABLE IF NOT EXISTS cell_metrics (
     method_version     TEXT NOT NULL,
     PRIMARY KEY (run_id, cell_id)
 );
+
+
+CREATE TABLE IF NOT EXISTS city_indicators (
+    run_id               TEXT PRIMARY KEY REFERENCES processing_runs(run_id),
+    length_km            REAL NOT NULL,
+    protected_km         REAL NOT NULL,
+    unprotected_km       REAL NOT NULL,
+    unknown_km           REAL NOT NULL,
+    density_km_per_km2   REAL NOT NULL,
+    protected_ratio_pct  REAL,
+    unknown_share_pct    REAL,
+    connectivity_pct     REAL,
+    component_count      INTEGER NOT NULL,
+    structural_nodes     INTEGER NOT NULL,
+    dead_ends            INTEGER NOT NULL,
+    dead_end_rate_pct    REAL
+);
+
+CREATE TABLE IF NOT EXISTS gap_candidates (
+    run_id         TEXT NOT NULL,
+    candidate_id   TEXT NOT NULL,
+    kind           TEXT NOT NULL CHECK (kind IN ('candidate', 'control')),
+    node_a         INTEGER NOT NULL,
+    node_b         INTEGER,
+    distance_m     REAL CHECK (distance_m IS NULL OR distance_m >= 0),
+    component_a    INTEGER,
+    component_b    INTEGER,
+    selected_rank  INTEGER,
+    PRIMARY KEY (run_id, candidate_id),
+    FOREIGN KEY (run_id, node_a) REFERENCES network_nodes(run_id, node_id),
+    FOREIGN KEY (run_id, node_b) REFERENCES network_nodes(run_id, node_id)
+);
+
+CREATE TABLE IF NOT EXISTS gap_candidate_reviews (
+    review_id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id         TEXT NOT NULL,
+    candidate_id   TEXT NOT NULL,
+    status         TEXT NOT NULL CHECK (status IN ('processing_error', 'mapping_discrepancy',
+                   'intended_or_grade_separated', 'unresolved', 'corroborated_for_field_investigation')),
+    evidence_url   TEXT,
+    evidence_date  TEXT,
+    reviewer       TEXT NOT NULL CHECK (reviewer <> ''),
+    uncertainty    TEXT,
+    note           TEXT,
+    is_recheck     INTEGER NOT NULL DEFAULT 0 CHECK (is_recheck IN (0, 1)),
+    reviewed_utc   TEXT NOT NULL,
+    FOREIGN KEY (run_id, candidate_id) REFERENCES gap_candidates(run_id, candidate_id)
+);
 """
 
 
@@ -223,7 +271,7 @@ def connect(path: str = DEFAULT_DB) -> sqlite3.Connection:
 def init_schema(conn: sqlite3.Connection) -> None:
     """Create all tables if missing (idempotent) and record the schema version."""
     version = conn.execute("PRAGMA user_version").fetchone()[0]
-    if version not in (0, 1, 2, SCHEMA_VERSION):
+    if version not in (0, 1, 2, 3, SCHEMA_VERSION):
         raise RuntimeError(f"database schema version {version}, code expects {SCHEMA_VERSION}")
     conn.executescript(SCHEMA)
     conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")

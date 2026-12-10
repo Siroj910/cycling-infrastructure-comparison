@@ -1,0 +1,29 @@
+{
+ "collection_run": "20261210T122711Z",
+ "description": "4. Invalid, duplicate and quarantined records by rule",
+ "processing_runs": [
+  "20261210T122711Z_Amsterdam_2_p_3a438000",
+  "20261210T122711Z_Copenhagen_2_p_3a438000"
+ ],
+ "query": "record_quality",
+ "rows": [
+  {
+   "records": 1,
+   "rule": "PAIR_VALID",
+   "severity": "warning",
+   "source": "quality_check"
+  },
+  {
+   "records": 3,
+   "rule": "all_ways_classified",
+   "severity": "warning",
+   "source": "quality_check"
+  },
+  {
+   "records": 1,
+   "rule": "response_received",
+   "severity": "warning",
+   "source": "quality_check"
+  }
+ ]
+}

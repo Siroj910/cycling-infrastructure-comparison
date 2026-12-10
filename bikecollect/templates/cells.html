@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Cells (1 km)</h1>
+{% if not rows %}<div class="note">No cell metrics yet.</div>{% endif %}
+{% for city, grid in grids.items() %}<h2>{{ city }}: facility length per cell (km), north at top</h2>
+<table class="grid">{% for row in grid %}<tr>{% for r in row %}{% set a = (r.length_km / top) if r else 0 %}
+<td style="background:rgba(27,108,168,{{ '%.2f'|format(a) }});color:{{ '#fff' if a > 0.55 else '#222' }}" title="cell {{ r.cell_id if r }}: protected ratio {{ r.protected_ratio_pct if r }}%, unknown {{ r.unknown_pct if r }}%">{{ r.length_km if r else '' }}</td>{% endfor %}</tr>{% endfor %}</table>{% endfor %}
+{% if rows %}<h2>Protection share, bounds and unknown share per cell</h2>
+<table><tr><th>City</th><th>Cell</th><th>Length km</th><th>Protected ratio %</th><th>Bounds % (low–high)</th><th>Unknown %</th></tr>
+{% for r in rows %}<tr><td>{{ r.city }}</td><td>{{ r.cell_id }}</td><td>{{ r.length_km }}</td><td>{{ r.protected_ratio_pct if r.protected_ratio_pct is not none else 'n/a' }}</td><td>{{ r.bound_low_pct if r.bound_low_pct is not none else 'n/a' }} – {{ r.bound_high_pct if r.bound_high_pct is not none else 'n/a' }}</td><td>{{ r.unknown_pct if r.unknown_pct is not none else 'n/a' }}</td></tr>{% endfor %}</table>{% endif %}
+{% endblock %}
