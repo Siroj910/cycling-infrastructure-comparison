@@ -86,3 +86,9 @@ def test_pages_respond_within_two_seconds_at_the_95th_percentile(client):
         client.get(urls[i % 5])
         times.append(time.perf_counter() - t)
     assert sorted(times)[28] < 2.0
+
+
+def test_evidence_links_are_two_actions_from_the_start_page(client):
+    listing = client.get("/gaps").get_data(as_text=True)
+    assert 'href="/gaps/c1"' in listing
+    assert "openstreetmap.org" in client.get("/gaps/c1").get_data(as_text=True)

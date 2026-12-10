@@ -8,7 +8,7 @@ Measured with `python -m bikecollect.value` (output in `results/value_measures.j
 |---|---|---|---|
 | Dashboard response, 30 requests, 95th percentile | under 2 s | 0.028 s | `value.response_times` |
 | One-city processing from stored snapshots | under 300 s | 1.9 s | `value.processing_seconds` |
-| Steps for a reviewer to reach evidence for a candidate | at most 3 UI actions | 2 (open the list, open the candidate page) | `tests/test_web.py` |
+| Steps for a reviewer to reach evidence for a candidate | at most 3 UI actions | 2 (open the list, open the candidate page) | `tests/test_web.py::test_evidence_links_are_two_actions_from_the_start_page` |
 | Rejected share of eligible source ways (worst city) | at most 5% | 0.0% | `value.collection_quality` |
 | Accepted snapshots with response hash and raw file | 100% | 100% (2 of 2) | `value.collection_quality` |
 | Gap cases a reviewer must inspect, pair 3 | every mapped candidate: 172 Amsterdam, 89 Copenhagen | 12 and 13 independent sites (20 candidates per city reviewed) | `gaps.sites` |
