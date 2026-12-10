@@ -71,3 +71,11 @@ Commits up to 28 Oct 2026 made with AI help carry a `Co-Authored-By: Claude` tra
 - **Done:** Claude read current OpenStreetMap data around each control through my Chrome (area about 100 m by 140 m) and looked for a cycle path end that is not connected to any other way within 30 m of the junction. It found none for all 40 controls (the nearest unconnected ends were more than 80 m away, and those are cut-off ways at the edge of the downloaded area). All 40 were entered in the dashboard with reviewer "Claude (AI-assisted)", status intended or grade separated, the OSM node as evidence, and a note that no discontinuity was found. No imagery was used.
 - **Limit:** the status list has no "no gap" value, so intended or grade separated was used for connected junctions. The report must say this. Candidates: 2 of 40 are mapping discrepancies, controls 0 of 40; with 25 independent sites this is a small comparison and is not a test.
 - **My review / changes:** _to fill in_
+
+## 2026-12-11 (Fri), early morning
+
+- **Tool:** Claude (Anthropic), chat session.
+- **Asked:** value measures against the approved targets, data-control evidence, and a first draft of the report.
+- **Produced:** `bikecollect/value.py`, `tests/test_value.py`, one more test in `tests/test_web.py`, `docs/value_and_controls.md`, `results/value_measures.json` (103 tests pass); a draft of the report (cover page, Sections 1 to 6, appendices) written from the approved proposal, the analysis output and this repository.
+- **Limit:** the value baselines are the approved targets, not a measured manual process. The draft has marked gaps (approval reference, academic year, recheck result, clean-checkout result, final hash) that I must fill in myself.
+- **My review / changes:** _to fill in_
