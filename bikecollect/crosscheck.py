@@ -51,7 +51,7 @@ def http_get(url, headers=None):
 
 def fetch_layer(city, get=http_get, max_pages=500):
     """Download one municipal layer as GeoJSON features. Returns (features, info). Raises RuntimeError if unavailable."""
-    headers = {"Accept-Crs": "EPSG:4326"}
+    headers = {}
     key = os.environ.get("AMSTERDAM_API_KEY")
     if city == "Amsterdam" and key:
         headers["X-Api-Key"] = key
