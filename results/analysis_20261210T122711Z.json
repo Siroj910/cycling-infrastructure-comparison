@@ -1,0 +1,602 @@
+{
+ "cities": {
+  "Amsterdam": {
+   "boundary_hash": "8aeeaf4ff3060700f3ecd494fcd01a30731c6d3642e977ba3b8bb975060ce6ba",
+   "edges": 9849,
+   "grids": {
+    "1km": {
+     "L_km": 421.9567310316477,
+     "P_km": 368.2620617196702,
+     "U_km": 53.67923597646656,
+     "X_km": 0.01543333551085079,
+     "cell_density_iqr": 3.346826,
+     "cell_density_mean": 6.593074,
+     "cell_density_median": 6.885378,
+     "cells": 64,
+     "crossing_km": 1.871465923647976,
+     "crossing_share_pct": 0.44352081292136375,
+     "known_share_pct": 99.99634243646898,
+     "protected_bounds_pct": [
+      87.27483996269034,
+      87.27849752622134
+     ],
+     "protected_ratio_excl_crossings_pct": 87.66686723628423,
+     "protected_ratio_pct": 87.27803221216713,
+     "unknown_share_pct": 0.0036575635310088835,
+     "window_density_km_per_km2": 6.593073922369495,
+     "zero_cells": 0
+    },
+    "2km": {
+     "L_km": 421.9567310316477,
+     "P_km": 368.2620617196702,
+     "U_km": 53.67923597646656,
+     "X_km": 0.01543333551085079,
+     "cell_density_iqr": 2.75522,
+     "cell_density_mean": 6.593074,
+     "cell_density_median": 6.774505,
+     "cells": 16,
+     "crossing_km": 1.8714659236479758,
+     "crossing_share_pct": 0.4435208129213637,
+     "known_share_pct": 99.99634243646898,
+     "protected_bounds_pct": [
+      87.27483996269034,
+      87.27849752622134
+     ],
+     "protected_ratio_excl_crossings_pct": 87.66686723628423,
+     "protected_ratio_pct": 87.27803221216713,
+     "unknown_share_pct": 0.0036575635310088835,
+     "window_density_km_per_km2": 6.593073922369495,
+     "zero_cells": 0
+    },
+    "500m": {
+     "L_km": 421.9567310316476,
+     "P_km": 368.2620617196702,
+     "U_km": 53.679235976466565,
+     "X_km": 0.01543333551085079,
+     "cell_density_iqr": 5.595893,
+     "cell_density_mean": 6.593074,
+     "cell_density_median": 6.561356,
+     "cells": 256,
+     "crossing_km": 1.871465923647976,
+     "crossing_share_pct": 0.4435208129213638,
+     "known_share_pct": 99.99634243646899,
+     "protected_bounds_pct": [
+      87.27483996269035,
+      87.27849752622136
+     ],
+     "protected_ratio_excl_crossings_pct": 87.66686723628423,
+     "protected_ratio_pct": 87.27803221216713,
+     "unknown_share_pct": 0.003657563531008884,
+     "window_density_km_per_km2": 6.593073922369494,
+     "zero_cells": 14
+    }
+   },
+   "indicators": {
+    "component_count": 235,
+    "components_core_km": {
+     "1": 342.1745,
+     "10": 0.4737,
+     "2": 60.7289,
+     "3": 0.9992,
+     "4": 0.8863,
+     "5": 0.6894,
+     "6": 0.6462,
+     "7": 0.6089,
+     "8": 0.5586,
+     "9": 0.4963
+    },
+    "connectivity_core_only_pct": 80.881876,
+    "connectivity_pct": 81.092314,
+    "dead_end_rate_pct": 37.517512,
+    "dead_ends": 1339,
+    "nodes_excluded_near_boundary": 0,
+    "structural_nodes": 3569
+   },
+   "nodes": 8922,
+   "reconciliation_rel_error": 2.6942771464662166e-16,
+   "routing_link_km": 0.014988,
+   "snapshot_id": "20261210T122711Z_Amsterdam_2",
+   "variants": {
+    "primary": {
+     "L_km": 421.9567310316477,
+     "P_km": 368.2620617196702,
+     "U_km": 53.67923597646656,
+     "X_km": 0.01543333551085079,
+     "cell_density_iqr": 3.346826,
+     "cell_density_mean": 6.593074,
+     "cell_density_median": 6.885378,
+     "cells": 64,
+     "crossing_km": 1.871465923647976,
+     "crossing_share_pct": 0.44352081292136375,
+     "known_share_pct": 99.99634243646898,
+     "protected_bounds_pct": [
+      87.27483996269034,
+      87.27849752622134
+     ],
+     "protected_ratio_excl_crossings_pct": 87.66686723628423,
+     "protected_ratio_pct": 87.27803221216713,
+     "unknown_share_pct": 0.0036575635310088835,
+     "window_density_km_per_km2": 6.593073922369495,
+     "zero_cells": 0
+    },
+    "strict_reading": {
+     "L_km": 421.9567310316477,
+     "P_km": 2.301757728430497,
+     "U_km": 53.67923597646656,
+     "X_km": 365.97573732675056,
+     "cell_density_iqr": 3.346826,
+     "cell_density_mean": 6.593074,
+     "cell_density_median": 6.885378,
+     "cells": 64,
+     "crossing_km": 1.871465923647976,
+     "crossing_share_pct": 0.44352081292136375,
+     "known_share_pct": 13.26699862519751,
+     "protected_bounds_pct": [
+      0.5454961514188668,
+      87.27849752622134
+     ],
+     "protected_ratio_excl_crossings_pct": 4.253886187541522,
+     "protected_ratio_pct": 4.111677153435642,
+     "unknown_share_pct": 86.73300137480247,
+     "window_density_km_per_km2": 6.593073922369495,
+     "zero_cells": 0
+    },
+    "two_sides_for_unsided_tags": {
+     "L_km": 436.8893893511972,
+     "P_km": 368.895591041056,
+     "U_km": 67.97836497463041,
+     "X_km": 0.01543333551085079,
+     "cell_density_iqr": 3.9447,
+     "cell_density_mean": 6.826397,
+     "cell_density_median": 6.987519,
+     "cells": 64,
+     "crossing_km": 1.871465923647976,
+     "crossing_share_pct": 0.4283614958988126,
+     "known_share_pct": 99.99646745014024,
+     "protected_bounds_pct": [
+      84.4368391708676,
+      84.44037172072737
+     ],
+     "protected_ratio_excl_crossings_pct": 84.80309870479236,
+     "protected_ratio_pct": 84.43982204968299,
+     "unknown_share_pct": 0.003532549859764292,
+     "window_density_km_per_km2": 6.826396708612457,
+     "zero_cells": 0
+    },
+    "without_cycle_streets": {
+     "L_km": 414.25138284333843,
+     "P_km": 368.2620617196702,
+     "U_km": 45.973887788157384,
+     "X_km": 0.01543333551085079,
+     "cell_density_iqr": 3.302064,
+     "cell_density_mean": 6.472678,
+     "cell_density_median": 6.777119,
+     "cells": 64,
+     "crossing_km": 1.871465923647976,
+     "crossing_share_pct": 0.451770591760638,
+     "known_share_pct": 99.99627440338162,
+     "protected_bounds_pct": [
+      88.89820938966896,
+      88.90193498628736
+     ],
+     "protected_ratio_excl_crossings_pct": 89.30499021613572,
+     "protected_ratio_pct": 88.90152150174772,
+     "unknown_share_pct": 0.0037255966183913423,
+     "window_density_km_per_km2": 6.472677856927163,
+     "zero_cells": 0
+    },
+    "without_shared_paths": {
+     "L_km": 417.59105546537205,
+     "P_km": 363.89638615339464,
+     "U_km": 53.67923597646656,
+     "X_km": 0.01543333551085079,
+     "cell_density_iqr": 3.310946,
+     "cell_density_mean": 6.52486,
+     "cell_density_median": 6.815238,
+     "cells": 64,
+     "crossing_km": 1.871465923647976,
+     "crossing_share_pct": 0.4481575692665103,
+     "known_share_pct": 99.9963041987349,
+     "protected_bounds_pct": [
+      87.14180569501447,
+      87.14550149627959
+     ],
+     "protected_ratio_excl_crossings_pct": 87.53734614404024,
+     "protected_ratio_pct": 87.14502640200271,
+     "unknown_share_pct": 0.0036958012651041013,
+     "window_density_km_per_km2": 6.524860241646438,
+     "zero_cells": 0
+    }
+   },
+   "ways": 7716
+  },
+  "Copenhagen": {
+   "boundary_hash": "8f0285229934a286753b170afd84714fbf785f0325977037108911b1441fb05a",
+   "edges": 5919,
+   "grids": {
+    "1km": {
+     "L_km": 379.61616922542015,
+     "P_km": 346.92759066491504,
+     "U_km": 32.688578560505114,
+     "X_km": 0.0,
+     "cell_density_iqr": 4.176931,
+     "cell_density_mean": 5.931503,
+     "cell_density_median": 6.267059,
+     "cells": 64,
+     "crossing_km": 1.5155720866275093,
+     "crossing_share_pct": 0.39923802237400124,
+     "known_share_pct": 100.0,
+     "protected_bounds_pct": [
+      91.38904472188214,
+      91.38904472188214
+     ],
+     "protected_ratio_excl_crossings_pct": 91.7553670346533,
+     "protected_ratio_pct": 91.38904472188214,
+     "unknown_share_pct": 0.0,
+     "window_density_km_per_km2": 5.93150264414719,
+     "zero_cells": 2
+    },
+    "2km": {
+     "L_km": 379.6161692254201,
+     "P_km": 346.927590664915,
+     "U_km": 32.688578560505114,
+     "X_km": 0.0,
+     "cell_density_iqr": 3.387264,
+     "cell_density_mean": 5.931503,
+     "cell_density_median": 6.151902,
+     "cells": 16,
+     "crossing_km": 1.5155720866275093,
+     "crossing_share_pct": 0.3992380223740013,
+     "known_share_pct": 100.0,
+     "protected_bounds_pct": [
+      91.38904472188214,
+      91.38904472188214
+     ],
+     "protected_ratio_excl_crossings_pct": 91.7553670346533,
+     "protected_ratio_pct": 91.38904472188214,
+     "unknown_share_pct": 0.0,
+     "window_density_km_per_km2": 5.931502644147189,
+     "zero_cells": 0
+    },
+    "500m": {
+     "L_km": 379.61616922542015,
+     "P_km": 346.92759066491504,
+     "U_km": 32.688578560505114,
+     "X_km": 0.0,
+     "cell_density_iqr": 5.669152,
+     "cell_density_mean": 5.931503,
+     "cell_density_median": 5.740789,
+     "cells": 256,
+     "crossing_km": 1.515572086627509,
+     "crossing_share_pct": 0.39923802237400113,
+     "known_share_pct": 100.0,
+     "protected_bounds_pct": [
+      91.38904472188214,
+      91.38904472188214
+     ],
+     "protected_ratio_excl_crossings_pct": 91.7553670346533,
+     "protected_ratio_pct": 91.38904472188214,
+     "unknown_share_pct": 0.0,
+     "window_density_km_per_km2": 5.93150264414719,
+     "zero_cells": 21
+    }
+   },
+   "indicators": {
+    "component_count": 201,
+    "components_core_km": {
+     "1": 358.2013,
+     "10": 0.5351,
+     "2": 1.4689,
+     "3": 1.3575,
+     "4": 1.232,
+     "5": 1.0674,
+     "6": 1.0066,
+     "7": 0.9105,
+     "8": 0.7734,
+     "9": 0.6976
+    },
+    "connectivity_core_only_pct": 93.647667,
+    "connectivity_pct": 94.358818,
+    "dead_end_rate_pct": 36.274988,
+    "dead_ends": 744,
+    "nodes_excluded_near_boundary": 0,
+    "structural_nodes": 2051
+   },
+   "nodes": 5312,
+   "reconciliation_rel_error": 0.0,
+   "routing_link_km": 0.054615,
+   "snapshot_id": "20261210T122711Z_Copenhagen_2",
+   "variants": {
+    "primary": {
+     "L_km": 379.61616922542015,
+     "P_km": 346.92759066491504,
+     "U_km": 32.688578560505114,
+     "X_km": 0.0,
+     "cell_density_iqr": 4.176931,
+     "cell_density_mean": 5.931503,
+     "cell_density_median": 6.267059,
+     "cells": 64,
+     "crossing_km": 1.5155720866275093,
+     "crossing_share_pct": 0.39923802237400124,
+     "known_share_pct": 100.0,
+     "protected_bounds_pct": [
+      91.38904472188214,
+      91.38904472188214
+     ],
+     "protected_ratio_excl_crossings_pct": 91.7553670346533,
+     "protected_ratio_pct": 91.38904472188214,
+     "unknown_share_pct": 0.0,
+     "window_density_km_per_km2": 5.93150264414719,
+     "zero_cells": 2
+    },
+    "strict_reading": {
+     "L_km": 379.61616922542015,
+     "P_km": 195.5105815920683,
+     "U_km": 32.688578560505114,
+     "X_km": 151.41700907284672,
+     "cell_density_iqr": 4.176931,
+     "cell_density_mean": 5.931503,
+     "cell_density_median": 6.267059,
+     "cells": 64,
+     "crossing_km": 1.5155720866275093,
+     "crossing_share_pct": 0.39923802237400124,
+     "known_share_pct": 60.11312969576548,
+     "protected_bounds_pct": [
+      51.50217441764764,
+      91.38904472188213
+     ],
+     "protected_ratio_excl_crossings_pct": 86.24822964033513,
+     "protected_ratio_pct": 85.67541679879558,
+     "unknown_share_pct": 39.886870304234506,
+     "window_density_km_per_km2": 5.93150264414719,
+     "zero_cells": 2
+    },
+    "two_sides_for_unsided_tags": {
+     "L_km": 470.1991208646106,
+     "P_km": 432.0014953330424,
+     "U_km": 38.19762553156819,
+     "X_km": 0.0,
+     "cell_density_iqr": 4.438342,
+     "cell_density_mean": 7.346861,
+     "cell_density_median": 7.748714,
+     "cells": 64,
+     "crossing_km": 1.5155720866275093,
+     "crossing_share_pct": 0.3223255891760597,
+     "known_share_pct": 100.0,
+     "protected_bounds_pct": [
+      91.87628733517627,
+      91.87628733517627
+     ],
+     "protected_ratio_excl_crossings_pct": 92.17338574383864,
+     "protected_ratio_pct": 91.87628733517629,
+     "unknown_share_pct": 0.0,
+     "window_density_km_per_km2": 7.346861263509541,
+     "zero_cells": 2
+    },
+    "without_cycle_streets": {
+     "L_km": 373.8149012488176,
+     "P_km": 346.92759066491504,
+     "U_km": 26.887310583902558,
+     "X_km": 0.0,
+     "cell_density_iqr": 4.019176,
+     "cell_density_mean": 5.840858,
+     "cell_density_median": 6.143962,
+     "cells": 64,
+     "crossing_km": 1.5155720866275093,
+     "crossing_share_pct": 0.40543383411532824,
+     "known_share_pct": 100.00000000000001,
+     "protected_bounds_pct": [
+      92.80731974726554,
+      92.80731974726554
+     ],
+     "protected_ratio_excl_crossings_pct": 93.18512376738074,
+     "protected_ratio_pct": 92.80731974726554,
+     "unknown_share_pct": 0.0,
+     "window_density_km_per_km2": 5.840857832012775,
+     "zero_cells": 2
+    },
+    "without_shared_paths": {
+     "L_km": 335.68295827282435,
+     "P_km": 302.99437971231924,
+     "U_km": 32.688578560505114,
+     "X_km": 0.0,
+     "cell_density_iqr": 4.174096,
+     "cell_density_mean": 5.245046,
+     "cell_density_median": 5.531259,
+     "cells": 64,
+     "crossing_km": 1.5155720866275093,
+     "crossing_share_pct": 0.4514891355895812,
+     "known_share_pct": 99.99999999999999,
+     "protected_bounds_pct": [
+      90.26206789623868,
+      90.26206789623868
+     ],
+     "protected_ratio_excl_crossings_pct": 90.67143959509319,
+     "protected_ratio_pct": 90.26206789623868,
+     "unknown_share_pct": 0.0,
+     "window_density_km_per_km2": 5.2450462230128805,
+     "zero_cells": 2
+    }
+   },
+   "ways": 4836
+  }
+ },
+ "comparison": {
+  "density_difference_c_minus_a": -0.6615712782223051,
+  "window_density": {
+   "Amsterdam": 6.593073922369495,
+   "Copenhagen": 5.93150264414719
+  }
+ },
+ "created_utc": "2026-12-10T15:50:50Z",
+ "earlier_pairs": [
+  {
+   "Amsterdam": {
+    "L_km": 421.1480404386223,
+    "protected_ratio_pct": 87.22859509683975,
+    "window_density_km_per_km2": 6.580438131853473
+   },
+   "Copenhagen": {
+    "L_km": 380.99708445319663,
+    "protected_ratio_pct": 91.41496541724744,
+    "window_density_km_per_km2": 5.953079444581197
+   },
+   "run_id": "20261028T065624Z"
+  },
+  {
+   "Amsterdam": {
+    "L_km": 421.9567310316477,
+    "protected_ratio_pct": 87.27803221216713,
+    "window_density_km_per_km2": 6.593073922369495
+   },
+   "Copenhagen": {
+    "L_km": 379.9434259273539,
+    "protected_ratio_pct": 91.39644895432578,
+    "window_density_km_per_km2": 5.936616030114905
+   },
+   "run_id": "20261207T045508Z"
+  }
+ ],
+ "method_version": "cp3-1",
+ "moran_per_city": {
+  "Amsterdam": {
+   "I": 0.353384,
+   "p": 0.0001,
+   "p_holm": 0.0002,
+   "permutations": 9999
+  },
+  "Copenhagen": {
+   "I": 0.489987,
+   "p": 0.0001,
+   "p_holm": 0.0002,
+   "permutations": 9999
+  }
+ },
+ "ordering_robust": {
+  "density_order": false,
+  "protection_order": true
+ },
+ "processing_runs": {
+  "Amsterdam": "20261210T122711Z_Amsterdam_2_p_3a438000",
+  "Copenhagen": "20261210T122711Z_Copenhagen_2_p_3a438000"
+ },
+ "run_id": "20261210T122711Z",
+ "sensitivity": {
+  "core_only_connectivity": {
+   "connectivity_pct": [
+    80.881876,
+    93.647667
+   ]
+  },
+  "grid_2km": {
+   "cells": 16,
+   "density_diff": -0.661571,
+   "density_order": "Amsterdam > Copenhagen",
+   "median_diff": -0.622603,
+   "zero_cells": [
+    0,
+    0
+   ]
+  },
+  "grid_500m": {
+   "cells": 256,
+   "density_diff": -0.661571,
+   "density_order": "Amsterdam > Copenhagen",
+   "median_diff": -0.820568,
+   "zero_cells": [
+    14,
+    21
+   ]
+  },
+  "primary": {
+   "density_diff": -0.6615712782223051,
+   "density_order": "Amsterdam > Copenhagen",
+   "protection_diff_pp": 4.11101250971501,
+   "protection_order": "Copenhagen > Amsterdam"
+  },
+  "strict_reading": {
+   "density_diff": -0.6615712782223051,
+   "density_order": "Amsterdam > Copenhagen",
+   "known_share_pct": [
+    13.26699862519751,
+    60.11312969576548
+   ],
+   "protection_diff_pp": 81.56373964535995,
+   "protection_order": "Copenhagen > Amsterdam"
+  },
+  "two_sides_for_unsided_tags": {
+   "density_diff": 0.5204645548970843,
+   "density_order": "Copenhagen > Amsterdam",
+   "protection_diff_pp": 7.436465285493298,
+   "protection_order": "Copenhagen > Amsterdam"
+  },
+  "without_cycle_streets": {
+   "density_diff": -0.6318200249143882,
+   "density_order": "Amsterdam > Copenhagen",
+   "protection_diff_pp": 3.905798245517815,
+   "protection_order": "Copenhagen > Amsterdam"
+  },
+  "without_shared_paths": {
+   "density_diff": -1.2798140186335578,
+   "density_order": "Amsterdam > Copenhagen",
+   "protection_diff_pp": 3.1170414942359628,
+   "protection_order": "Copenhagen > Amsterdam"
+  }
+ },
+ "spatial_error": {
+  "confirmatory": true,
+  "d1": {
+   "full_vs_ord": {
+    "beta_city": [
+     -0.463526,
+     -0.463526
+    ],
+    "lambda": [
+     0.710239,
+     0.710239
+    ]
+   },
+   "passed": true
+  },
+  "d2": {
+   "koenker_bp_p": 0.392727,
+   "passed": true,
+   "variance_ratio_c_over_a": 0.836217
+  },
+  "d3": {
+   "moran_filtered": {
+    "I": -0.007099,
+    "p": 0.4754,
+    "permutations": 9999
+   },
+   "passed": true
+  },
+  "decision": "beta_city, 95% CI and p reported as the confirmatory result",
+  "jarque_bera": {
+   "note": "diagnostic only",
+   "p": 0.340414,
+   "statistic": 2.155183
+  },
+  "n": 128,
+  "ols_baseline": {
+   "beta_city": -0.661571,
+   "p": 0.198395,
+   "residual_moran_I": 0.423638,
+   "residual_moran_p": 0.0001,
+   "se": 0.511677
+  },
+  "sem": {
+   "beta_city": -0.463526,
+   "ci95": [
+    -3.142902,
+    2.21585
+   ],
+   "lambda": 0.710239,
+   "loglik": -292.047455,
+   "method": "full",
+   "p": 0.734553,
+   "se": 1.367029,
+   "z": -0.339076
+  }
+ }
+}
