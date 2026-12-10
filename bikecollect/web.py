@@ -93,9 +93,15 @@ def create_app(db_path=D.DEFAULT_DB, results_dir="results"):
         run = selected_run()
         c = conn()
         rows = Q.run_query(c, "gap_candidates", run) if run else []
+        site_of = {}
+        for pr in (Q.processing_runs_for(c, run) if run else []):
+            site_of.update(G.sites(c, pr))
+        for r in rows:
+            r["site"] = site_of.get(r["candidate_id"], (None, []))[0]
+        n_sites = {r["city"]: len({x["site"] for x in rows if x["city"] == r["city"] and x["site"]}) for r in rows}
         reviewed = sum(r["status"] != "not reviewed" for r in rows)
         consistency = {pr: G.recheck_consistency(c, pr) for pr in Q.processing_runs_for(c, run)} if run else {}
-        return page("gaps.html", rows=rows, reviewed=reviewed, consistency=consistency, statuses=G.STATUSES)
+        return page("gaps.html", rows=rows, n_sites=n_sites, reviewed=reviewed, consistency=consistency, statuses=G.STATUSES)
 
     def candidate_context(candidate_id):
         c = conn()
@@ -119,9 +125,10 @@ def create_app(db_path=D.DEFAULT_DB, results_dir="results"):
         for n in nodes:
             n["lon"], n["lat"] = back.transform(n["x"], n["y"])
         hints = G.hint(cand["distance_m"], [w["tags"] for w in ways])
+        same_site = G.sites(c, cand["run_id"]).get(candidate_id, (None, []))
         reviews = [dict(r) for r in c.execute("SELECT * FROM gap_candidate_reviews WHERE run_id = ? AND candidate_id = ? ORDER BY review_id",
                                               (cand["run_id"], candidate_id))]
-        return dict(cand=dict(cand), nodes=nodes, ways=ways, hints=hints, reviews=reviews, statuses=G.STATUSES)
+        return dict(cand=dict(cand), nodes=nodes, ways=ways, hints=hints, same_site=same_site, reviews=reviews, statuses=G.STATUSES)
 
     @app.route("/gaps/<path:candidate_id>", methods=["GET", "POST"])
     def gap_detail(candidate_id):

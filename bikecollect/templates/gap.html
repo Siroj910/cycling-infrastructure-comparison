@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% block body %}
 <h1>Candidate {{ cand.candidate_id }}</h1>
 <p>{{ cand.city }} · {{ cand.kind }} · distance {{ cand.distance_m if cand.distance_m is not none else 'n/a' }} m · components {{ cand.component_a }}{{ ' and ' ~ cand.component_b if cand.component_b }}</p>
+{% if same_site[1]|length > 1 %}<div class="note">Site {{ same_site[0] }}: ranks {{ same_site[1]|join(', ') }} are the same junction. Give them the same judgement.</div>{% endif %}
 <h2>Where to look</h2>
 <ul>{% for n in nodes %}<li>Node <a href="https://www.openstreetmap.org/node/{{ n.node_id }}">{{ n.node_id }}</a> ·
 <a href="https://www.openstreetmap.org/?mlat={{ '%.6f'|format(n.lat) }}&amp;mlon={{ '%.6f'|format(n.lon) }}#map=20/{{ '%.6f'|format(n.lat) }}/{{ '%.6f'|format(n.lon) }}">map at this node</a></li>{% endfor %}</ul>

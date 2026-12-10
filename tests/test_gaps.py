@@ -144,3 +144,21 @@ def test_reviews_are_exported_with_their_candidate_and_recheck_flag(conn, candid
     assert G.export_reviews(conn, path) == 2
     rows = list(csv.DictReader(open(path)))
     assert [r["is_recheck"] for r in rows] == ["0", "1"] and rows[0]["candidate_id"] == cid and rows[0]["city"]
+
+
+def test_candidates_within_40_m_form_one_site(conn, candidate):
+    pid, cid = candidate
+    a = conn.execute("SELECT node_a FROM gap_candidates WHERE candidate_id = ?", (cid,)).fetchone()[0]
+    b = conn.execute("SELECT node_id FROM network_nodes WHERE run_id = ? AND node_id <> ? ORDER BY node_id LIMIT 1", (pid, a)).fetchone()[0]
+    G.save_candidates(conn, pid, [{"candidate_id": "c2", "kind": "candidate", "node_a": a, "node_b": b, "distance_m": 6.0,
+                                   "component_a": 1, "component_b": 3, "selected_rank": 2}], [])
+    out = G.sites(conn, pid)
+    assert out["c1"][0] == out["c2"][0] and out["c1"][1] == [1, 2]
+
+
+def test_a_correction_replaces_the_earlier_review_in_the_recheck_comparison(conn, candidate):
+    pid, cid = candidate
+    G.record_review(conn, pid, cid, "unresolved", "S")
+    G.record_review(conn, pid, cid, "mapping_discrepancy", "S", "https://example.org/e")
+    G.record_review(conn, pid, cid, "mapping_discrepancy", "S", "https://example.org/e", recheck=True)
+    assert G.recheck_consistency(conn, pid)["same_status"] == 1

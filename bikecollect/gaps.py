@@ -14,6 +14,7 @@ from scipy.spatial import cKDTree
 from . import config as C
 
 GAP_DISTANCE_M = 30.0
+SITE_M = 40.0
 BOUNDARY_M = 50.0
 PER_CITY = 20
 STATUSES = ("processing_error", "mapping_discrepancy", "intended_or_grade_separated", "unresolved",
@@ -105,12 +106,14 @@ def record_review(conn, run_id, candidate_id, status, reviewer, evidence_url="",
 
 
 def recheck_consistency(conn, run_id):
-    """Share of rechecked cases that kept their first status (target: 9 of 10 per city)."""
+    """Share of rechecked cases whose latest recheck matches the current status (target: 9 of 10 per city).
+
+    A correction made before the recheck replaces the earlier review; only reviews that are not rechecks count."""
     rows = conn.execute("""
         SELECT c.candidate_id, r1.status AS first, r2.status AS again
         FROM gap_candidates c
         JOIN gap_candidate_reviews r1 ON r1.run_id = c.run_id AND r1.candidate_id = c.candidate_id AND r1.is_recheck = 0
-             AND r1.review_id = (SELECT MIN(review_id) FROM gap_candidate_reviews
+             AND r1.review_id = (SELECT MAX(review_id) FROM gap_candidate_reviews
                                  WHERE run_id = c.run_id AND candidate_id = c.candidate_id AND is_recheck = 0)
         JOIN gap_candidate_reviews r2 ON r2.run_id = c.run_id AND r2.candidate_id = c.candidate_id AND r2.is_recheck = 1
              AND r2.review_id = (SELECT MAX(review_id) FROM gap_candidate_reviews
@@ -170,3 +173,33 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def sites(conn, run_id, site_m=SITE_M):
+    """Group the selected candidates of one processing run into sites: candidates whose nodes lie within site_m of each
+    other are one junction seen through several node pairs, so they are not independent cases and need one judgement.
+    Returns {candidate_id: (site_number, [ranks at that site])}."""
+    rows = conn.execute("""SELECT g.candidate_id, g.selected_rank, n.x, n.y FROM gap_candidates g
+                           JOIN network_nodes n ON n.run_id = g.run_id AND n.node_id = g.node_a
+                           WHERE g.run_id = ? AND g.kind = 'candidate' AND g.selected_rank IS NOT NULL
+                           ORDER BY g.selected_rank""", (run_id,)).fetchall()
+    parent = list(range(len(rows)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for i in range(len(rows)):
+        for j in range(i + 1, len(rows)):
+            if np.hypot(rows[i]["x"] - rows[j]["x"], rows[i]["y"] - rows[j]["y"]) <= site_m:
+                parent[find(j)] = find(i)
+    groups = {}
+    for i, r in enumerate(rows):
+        groups.setdefault(find(i), []).append(i)
+    out = {}
+    for no, members in enumerate(sorted(groups.values(), key=lambda m: m[0]), start=1):
+        ranks = [rows[i]["selected_rank"] for i in members]
+        for i in members:
+            out[rows[i]["candidate_id"]] = (no, ranks)
+    return out
