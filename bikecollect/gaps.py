@@ -118,3 +118,23 @@ def recheck_consistency(conn, run_id):
         WHERE c.run_id = ?""", (run_id,)).fetchall()
     same = sum(r["first"] == r["again"] for r in rows)
     return {"rechecked": len(rows), "same_status": same, "share": same / len(rows) if rows else None}
+
+
+SHOWN_TAGS = ("highway", "cycleway", "bicycle", "foot", "access", "barrier", "bridge", "tunnel", "layer", "surface", "name", "oneway")
+
+
+def hint(distance_m, tags):
+    """A plain reading of stored data to speed up review. It is a hint, not a review and not evidence."""
+    notes = []
+    flat = {k: str(v) for t in tags for k, v in t.items()}
+    if distance_m is not None and distance_m <= 2:
+        notes.append("The two ends are within 2 m: often a missing shared node in the map. Check the node pages.")
+    elif distance_m is not None and distance_m <= 10:
+        notes.append("The ends are close together: look for a short missing link, a kerb or a barrier between them.")
+    if flat.get("access") in ("private", "no") or flat.get("bicycle") in ("no", "dismount", "private"):
+        notes.append("An access or bicycle restriction is tagged: the end may be intended.")
+    if "barrier" in flat:
+        notes.append("A barrier is tagged: the end may be intended.")
+    if any(t.get("cycleway") == "crossing" or t.get("highway") == "crossing" for t in tags):
+        notes.append("A crossing is involved: check whether the other side is mapped.")
+    return notes or ["Nothing in the stored tags explains the gap. Look at the map and the aerial imagery."]

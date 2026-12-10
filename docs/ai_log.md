@@ -60,3 +60,4 @@ Commits up to 28 Oct 2026 made with AI help carry a `Co-Authored-By: Claude` tra
 - **Produced:** `bikecollect/crosscheck.py` (seeded 50-edge sample per city, 15 m rule, Wilson interval), `tests/test_crosscheck.py` (6 tests), OSM links on the gap review page. 89 tests pass.
 - **Limit:** Claude could not reach the municipal services from its own environment, so the code is tested on fake layers only; I run it on my Mac.
 - **My review / changes:** _to fill in_
+- **Also (22:30):** added a hint panel and way tags to the gap review page. Claude cannot reach OpenStreetMap or imagery from its environment, so the hint only reads stored data; the reviewer, status and evidence link are always entered by me.

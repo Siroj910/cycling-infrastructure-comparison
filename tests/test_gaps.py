@@ -126,3 +126,10 @@ def test_saving_the_same_candidates_twice_changes_nothing_and_foreign_keys_hold(
     assert conn.execute("SELECT COUNT(*) FROM gap_candidates WHERE kind = 'candidate' AND candidate_id = 'c1'").fetchone()[0] == 1
     assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
     assert conn.execute("SELECT COUNT(*) FROM gap_candidates").fetchone()[0] == n
+
+
+def test_hint_reads_distance_and_restriction_tags_but_always_says_something():
+    assert "within 2 m" in G.hint(1.0, [{}])[0]
+    assert any("barrier" in h for h in G.hint(20, [{"barrier": "bollard"}]))
+    assert any("restriction" in h for h in G.hint(20, [{"access": "private"}]))
+    assert G.hint(25, [{"highway": "cycleway"}]) == ["Nothing in the stored tags explains the gap. Look at the map and the aerial imagery."]

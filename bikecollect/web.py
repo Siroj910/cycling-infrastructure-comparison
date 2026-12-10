@@ -105,16 +105,23 @@ def create_app(db_path=D.DEFAULT_DB, results_dir="results"):
             abort(404, f"no such candidate: {candidate_id}")
         nodes = [dict(r) for r in c.execute("""SELECT node_id, x, y FROM network_nodes WHERE run_id = ? AND node_id IN (?, ?)""",
                                             (cand["run_id"], cand["node_a"], cand["node_b"] or cand["node_a"]))]
-        ways = [dict(r) for r in c.execute("""SELECT DISTINCT e.way_id, e.component_id, f.category, f.protection
+        nd = (cand["node_a"], cand["node_b"] or cand["node_a"])
+        ways = []
+        for r in c.execute("""SELECT DISTINCT e.way_id, e.component_id, f.category, f.protection, sf.tags_json
                     FROM network_edges e JOIN edge_facilities f ON f.run_id = e.run_id AND f.edge_id = e.edge_id
-                    WHERE e.run_id = ? AND (e.start_node_id IN (?, ?) OR e.end_node_id IN (?, ?))""",
-                                       (cand["run_id"],) + (cand["node_a"], cand["node_b"] or cand["node_a"]) * 2)]
+                    JOIN edge_sources es ON es.run_id = f.run_id AND es.edge_id = f.edge_id AND es.facility_no = f.facility_no
+                    JOIN source_features sf ON sf.snapshot_id = es.snapshot_id AND sf.osm_way_id = es.osm_way_id AND sf.facility_no = es.facility_no
+                    WHERE e.run_id = ? AND (e.start_node_id IN (?, ?) OR e.end_node_id IN (?, ?))""", (cand["run_id"],) + nd * 2):
+            tags = json.loads(r["tags_json"])
+            ways.append({"way_id": r["way_id"], "component_id": r["component_id"], "category": r["category"],
+                         "protection": r["protection"], "tags": {k: tags[k] for k in G.SHOWN_TAGS if k in tags}})
         back = Transformer.from_crs(C.CITIES[cand["city"]]["epsg"], 4326, always_xy=True)
         for n in nodes:
             n["lon"], n["lat"] = back.transform(n["x"], n["y"])
+        hints = G.hint(cand["distance_m"], [w["tags"] for w in ways])
         reviews = [dict(r) for r in c.execute("SELECT * FROM gap_candidate_reviews WHERE run_id = ? AND candidate_id = ? ORDER BY review_id",
                                               (cand["run_id"], candidate_id))]
-        return dict(cand=dict(cand), nodes=nodes, ways=ways, reviews=reviews, statuses=G.STATUSES)
+        return dict(cand=dict(cand), nodes=nodes, ways=ways, hints=hints, reviews=reviews, statuses=G.STATUSES)
 
     @app.route("/gaps/<path:candidate_id>", methods=["GET", "POST"])
     def gap_detail(candidate_id):

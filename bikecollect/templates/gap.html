@@ -5,7 +5,8 @@
 <ul>{% for n in nodes %}<li>Node <a href="https://www.openstreetmap.org/node/{{ n.node_id }}">{{ n.node_id }}</a> ·
 <a href="https://www.openstreetmap.org/?mlat={{ '%.6f'|format(n.lat) }}&amp;mlon={{ '%.6f'|format(n.lon) }}#map=20/{{ '%.6f'|format(n.lat) }}/{{ '%.6f'|format(n.lon) }}">map at this node</a></li>{% endfor %}</ul>
 <h2>Evidence to inspect</h2>
-<ul>{% for w in ways %}<li>OSM way <a href="https://www.openstreetmap.org/way/{{ w.way_id }}">{{ w.way_id }}</a> · component {{ w.component_id }} · {{ w.category }} · {{ w.protection }}</li>{% endfor %}</ul>
+<ul>{% for w in ways %}<li>OSM way <a href="https://www.openstreetmap.org/way/{{ w.way_id }}">{{ w.way_id }}</a> · component {{ w.component_id }} · {{ w.category }} · {{ w.protection }}<br><span class="small">{% for k, v in w.tags.items() %}{{ k }}={{ v }}{{ ', ' if not loop.last }}{% endfor %}</span></li>{% endfor %}</ul>
+<div class="note"><b>Hint (from stored data, not evidence):</b> {{ hints|join(' ') }}</div>
 <p class="small">Distinguish an intended end, a missing mapped connection, grade separation, a duplicate representation and a processing error. A municipal disagreement alone does not confirm a physical gap.</p>
 {% if error %}<div class="err">{{ error }}</div>{% endif %}
 <form method="post"><table>
