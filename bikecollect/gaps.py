@@ -5,7 +5,7 @@ and nodes near the outer collection boundary are excluded, repeated endpoint pai
 candidates per city (by distance, then id) plus 20 random non-flagged junctions are selected for review.
 A candidate is a mapped discontinuity, not a proposed construction project.
 """
-import random
+import argparse, csv, os, random, sys
 from datetime import datetime, timezone
 
 import numpy as np
@@ -138,3 +138,35 @@ def hint(distance_m, tags):
     if any(t.get("cycleway") == "crossing" or t.get("highway") == "crossing" for t in tags):
         notes.append("A crossing is involved: check whether the other side is mapped.")
     return notes or ["Nothing in the stored tags explains the gap. Look at the map and the aerial imagery."]
+
+
+def export_reviews(conn, path):
+    """Write every review (first reviews and rechecks) with its candidate to a CSV file that can be committed."""
+    rows = conn.execute("""SELECT s.city, g.candidate_id, g.kind, g.selected_rank, g.distance_m, g.component_a, g.component_b,
+                           r.review_id, r.is_recheck, r.status, r.reviewer, r.evidence_url, r.evidence_date, r.uncertainty, r.note, r.reviewed_utc
+                           FROM gap_candidate_reviews r
+                           JOIN gap_candidates g ON g.run_id = r.run_id AND g.candidate_id = r.candidate_id
+                           JOIN processing_runs pr ON pr.run_id = g.run_id JOIN snapshots s ON s.snapshot_id = pr.snapshot_id
+                           ORDER BY s.city, g.kind, g.selected_rank, r.review_id""").fetchall()
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(rows[0].keys() if rows else ["city", "candidate_id", "status"])
+        w.writerows([tuple(r) for r in rows])
+    return len(rows)
+
+
+def main(argv=None):
+    from . import db as D
+    ap = argparse.ArgumentParser(description="Candidate gap reviews.")
+    ap.add_argument("what", choices=["export"])
+    ap.add_argument("--db", default=D.DEFAULT_DB)
+    ap.add_argument("--out", default=os.path.join("reviews", "gap_reviews.csv"))
+    args = ap.parse_args(argv)
+    n = export_reviews(D.connect(args.db), args.out)
+    print(f"{n} reviews written to {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

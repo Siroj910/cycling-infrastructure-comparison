@@ -133,3 +133,14 @@ def test_hint_reads_distance_and_restriction_tags_but_always_says_something():
     assert any("barrier" in h for h in G.hint(20, [{"barrier": "bollard"}]))
     assert any("restriction" in h for h in G.hint(20, [{"access": "private"}]))
     assert G.hint(25, [{"highway": "cycleway"}]) == ["Nothing in the stored tags explains the gap. Look at the map and the aerial imagery."]
+
+
+def test_reviews_are_exported_with_their_candidate_and_recheck_flag(conn, candidate, tmp_path):
+    import csv
+    pid, cid = candidate
+    G.record_review(conn, pid, cid, "unresolved", "S")
+    G.record_review(conn, pid, cid, "unresolved", "S", recheck=True)
+    path = str(tmp_path / "out" / "r.csv")
+    assert G.export_reviews(conn, path) == 2
+    rows = list(csv.DictReader(open(path)))
+    assert [r["is_recheck"] for r in rows] == ["0", "1"] and rows[0]["candidate_id"] == cid and rows[0]["city"]
