@@ -71,7 +71,7 @@ def amsterdam_variants(window):
         for swap in (False, True):
             for crs in ("EPSG:4326", None):
                 yield (f"{field}, {'lat-lon' if swap else 'lon-lat'}, Accept-Crs {crs}",
-                       f"{field}[intersects]={quote(wkt(w, s_, e, n, swap), safe='(),')}", ({"Accept-Crs": crs} if crs else {}))
+                       f"{field}[within]={quote(wkt(w, s_, e, n, swap), safe='(),')}", ({"Accept-Crs": crs} if crs else {}))
 
 
 def probe_amsterdam(get, base, window, headers):

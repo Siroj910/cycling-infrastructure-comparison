@@ -121,7 +121,7 @@ def test_amsterdam_filter_variant_is_found_by_probing_and_used_for_every_page(mo
         return 200, json.dumps(doc).encode(), {}
 
     feats, meta = X.fetch_layer("Amsterdam", get=get, window=win)
-    assert len(feats) == 1 and all("geometrie[intersects]" in u for u, _ in seen)
+    assert len(feats) == 1 and all("geometrie[within]" in u for u, _ in seen)
     assert all(h.get("Accept-Crs") == "EPSG:4326" for u, h in seen[-2:])
 
 
