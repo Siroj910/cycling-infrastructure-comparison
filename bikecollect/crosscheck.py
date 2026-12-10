@@ -61,34 +61,39 @@ def window_lonlat(city, margin_m=200.0):
     return (min(w, e), min(s_, n), max(w, e), max(s_, n))
 
 
-def amsterdam_variants(window):
-    """Ways to ask the DSO API for the features inside a window: coordinate order and Accept-Crs header."""
-    w, s_, e, n = window
-    def wkt(a, b, c, d, swap):
-        pt = (lambda x, y: f"{y} {x}") if swap else (lambda x, y: f"{x} {y}")
-        return "POLYGON((" + ",".join(pt(x, y) for x, y in ((a, b), (c, b), (c, d), (a, d), (a, b))) + "))"
-    for field in ("geometrie", "geometry"):
-        for swap in (False, True):
-            for crs in ("EPSG:4326", None):
-                yield (f"{field}, {'lat-lon' if swap else 'lon-lat'}, Accept-Crs {crs}",
-                       f"{field}[within]={quote(wkt(w, s_, e, n, swap), safe='(),')}", ({"Accept-Crs": crs} if crs else {}))
-
-
-def probe_amsterdam(get, base, window, headers):
-    """Pick the first filter variant that returns features inside the window. Returns (query, extra headers)."""
-    tried = []
-    for label, query, extra in amsterdam_variants(window):
-        status, body, _ = get(f"{base}&_pageSize=1&{query}", {**headers, **extra})
-        tried.append(f"{label}: HTTP {status} {body[:120].decode('utf-8', 'replace') if status != 200 and body else ''}".strip())
+def fetch_amsterdam_wfs(get, window, page_size=5000, max_pages=100):
+    """Amsterdam features inside the window from the WFS service (box filter, national grid), as WGS84 GeoJSON features."""
+    from pyproj import Transformer
+    from shapely.geometry import mapping
+    from shapely.ops import transform
+    fwd = Transformer.from_crs(4326, 28992, always_xy=True)
+    back = Transformer.from_crs(28992, 4326, always_xy=True)
+    (x0, y0), (x1, y1) = fwd.transform(window[0], window[1]), fwd.transform(window[2], window[3])
+    base = ("https://api.data.amsterdam.nl/v1/wfs/loopfietsnetwerk?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=edges"
+            "&OUTPUTFORMAT=geojson&SRSNAME=urn:ogc:def:crs:EPSG::28992"
+            f"&BBOX={min(x0, x1):.0f},{min(y0, y1):.0f},{max(x0, x1):.0f},{max(y0, y1):.0f},urn:ogc:def:crs:EPSG::28992&COUNT={page_size}")
+    headers = {"X-Api-Key": os.environ["AMSTERDAM_API_KEY"]} if os.environ.get("AMSTERDAM_API_KEY") else {}
+    seen, out, raw_hash = set(), [], hashlib.sha256()
+    for page in range(max_pages):
+        status, body, _ = get(f"{base}&STARTINDEX={page * page_size}", headers)
         if status != 200:
-            continue
-        try:
-            items, _ = layer_items(json.loads(body))
-        except ValueError:
-            continue
-        if any((g := feature_geometry(f)) is not None and g.intersects(box(*window)) for f in items):
-            return query, extra
-    raise RuntimeError("Amsterdam: no spatial filter variant returned features in the window (" + "; ".join(tried) + ")")
+            snippet = body[:200].decode("utf-8", "replace") if body else ""
+            raise RuntimeError(f"Amsterdam: HTTP {status} on WFS page {page + 1}: {snippet}")
+        raw_hash.update(body)
+        items = json.loads(body).get("features", [])
+        for f in items:
+            if f.get("id") in seen or not f.get("geometry"):
+                continue
+            seen.add(f.get("id"))
+            g = transform(back.transform, shape(f["geometry"]))
+            out.append({"type": "Feature", "id": f.get("id"), "properties": f.get("properties") or {}, "geometry": mapping(g)})
+        if len(items) < page_size:
+            break
+        time.sleep(PAGE_PAUSE_S)
+    if not out:
+        raise RuntimeError("Amsterdam: the WFS service returned no features in the window")
+    return out, {"source": "Loop- en fietsnetwerk, edges (WFS, box filter)", "licence": SOURCES["Amsterdam"]["licence"],
+                 "retrieved_utc": utc(), "features_downloaded": len(out), "sha256": raw_hash.hexdigest()}
 
 
 def fetch_layer(city, get=http_get, max_pages=500, window=None):
@@ -99,8 +104,7 @@ def fetch_layer(city, get=http_get, max_pages=500, window=None):
         headers["X-Api-Key"] = key
     url, features, raw_hash = SOURCES[city]["url"], [], hashlib.sha256()
     if city == "Amsterdam" and window is not None:
-        query, extra = probe_amsterdam(get, url, window, headers)
-        url, headers = f"{url}&{query}", {**headers, **extra}
+        return fetch_amsterdam_wfs(get, window)
     for page in range(1, max_pages + 1):
         for attempt, wait in enumerate((0, 5, 20, 60)):
             time.sleep(wait if wait else (PAGE_PAUSE_S if page > 1 else 0))
@@ -165,7 +169,7 @@ def feature_geometry(f):
 def municipal_lines(features, area):
     """Project the features that touch the context window to the city's metric CRS."""
     window = area.context
-    lines = []
+    lines, props = [], []
     for f in features:
         g = feature_geometry(f)
         if g is None or g.is_empty:
@@ -177,7 +181,9 @@ def municipal_lines(features, area):
             line = LineString(area.to_metric([(x, y) for x, y, *_ in p.coords]))
             if line.intersects(window):
                 lines.append(line)
-    return lines
+                pr = f.get("properties") or {}
+                props.append({k: pr.get(k) for k in ("wegklasse", "indicatie_voet_fiets", "kategorie", "kategori", "under_kategori") if k in pr})
+    return lines, props
 
 
 def sample_edges(conn, processing_run, seed=C.SEED, n=SAMPLE):
@@ -196,13 +202,14 @@ def check_city(conn, city, processing_run, features, info, seed=C.SEED):
         return {"layer": info, "checked": 0, "unavailable": len(samples), "matches": 0, "agreement": None,
                 "wilson95": None, "samples": [{"edge_id": s["edge_id"], "way_id": s["way_id"], "categories": s["categories"],
                                                "outcome": "unavailable", "distance_m": None} for s in samples]}
-    lines = municipal_lines(features, area)
+    lines, props = municipal_lines(features, area)
     tree = STRtree(lines) if lines else None
     out = []
     for s in samples:
         mid = LineString(json.loads(s["geometry_json"])).interpolate(0.5, normalized=True)
-        d = float(lines[int(tree.nearest(mid))].distance(mid)) if tree is not None else None
-        out.append({"edge_id": s["edge_id"], "way_id": s["way_id"], "categories": s["categories"],
+        i = int(tree.nearest(mid)) if tree is not None else None
+        d = float(lines[i].distance(mid)) if i is not None else None
+        out.append({"municipal_properties": props[i] if i is not None and d is not None and d <= MATCH_M else None, "edge_id": s["edge_id"], "way_id": s["way_id"], "categories": s["categories"],
                     "x": round(mid.x, 1), "y": round(mid.y, 1), "distance_m": None if d is None else round(d, 1),
                     "outcome": "match" if d is not None and d <= MATCH_M else "no_municipal_feature_within_15m"})
     k = sum(o["outcome"] == "match" for o in out)

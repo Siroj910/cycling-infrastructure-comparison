@@ -104,27 +104,36 @@ def test_next_page_link_is_found_in_object_or_list_form():
     assert X.layer_items({"features": [1], "_embedded": [9]})[0] == [1]
 
 
-def test_amsterdam_filter_variant_is_found_by_probing_and_used_for_every_page(monkeypatch):
-    monkeypatch.setattr(X.time, "sleep", lambda s: None)
-    X.SOURCES["Amsterdam"]["url"] = "https://x/edges?_format=geojson"
+def test_amsterdam_wfs_download_pages_dedupes_and_converts_to_longitude_latitude():
+    from pyproj import Transformer
     win = X.window_lonlat("Amsterdam")
-    inside = {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[4.9, 52.37], [4.91, 52.371]]}}
-    seen = []
+    x, y = Transformer.from_crs(4326, 28992, always_xy=True).transform(4.9, 52.37)
+
+    def feat(i):
+        return {"id": f"edges.{i}", "properties": {"wegklasse": "fietspad"}, "geometry": {"type": "LineString", "coordinates": [[x + i, y], [x + i + 5, y]]}}
+
+    urls = []
 
     def get(url, headers):
-        seen.append((url, headers))
-        good = "lon-lat" and "Accept-Crs" in headers and "POLYGON((4." in url.replace("%20", " ")
-        if not good:
-            return 400, b"{}", {}
-        page2 = "page=2" in url
-        doc = {"features": [] if page2 else [inside], "_links": {"next": {"href": url + "&page=2"}} if not page2 else {}}
-        return 200, json.dumps(doc).encode(), {}
+        urls.append(url)
+        page = [feat(0), feat(1)] if "STARTINDEX=0" in url else [feat(1), feat(2)] if "STARTINDEX=2" in url else []
+        return 200, json.dumps({"features": page}).encode(), {}
 
-    feats, meta = X.fetch_layer("Amsterdam", get=get, window=win)
-    assert len(feats) == 1 and all("geometrie[within]" in u for u, _ in seen)
-    assert all(h.get("Accept-Crs") == "EPSG:4326" for u, h in seen[-2:])
+    feats, meta = X.fetch_amsterdam_wfs(get, win, page_size=2)
+    assert [f["id"] for f in feats] == ["edges.0", "edges.1", "edges.2"] and meta["features_downloaded"] == 3
+    lon, lat = feats[0]["geometry"]["coordinates"][0]
+    assert lon == pytest.approx(4.9, abs=0.001) and lat == pytest.approx(52.37, abs=0.001)
+    assert all("BBOX=" in u and "EPSG::28992" in u for u in urls) and len(urls) == 3
 
 
-def test_probe_reports_every_variant_when_none_works():
-    with pytest.raises(RuntimeError, match="no spatial filter variant"):
-        X.probe_amsterdam(lambda url, h: (400, b"", {}), "https://x/edges?_format=geojson", X.window_lonlat("Amsterdam"), {})
+def test_amsterdam_wfs_errors_are_reported_with_the_service_message():
+    with pytest.raises(RuntimeError, match="HTTP 400 on WFS page 1: bad"):
+        X.fetch_amsterdam_wfs(lambda url, h: (400, b"bad", {}), X.window_lonlat("Amsterdam"))
+
+
+def test_matched_samples_keep_the_road_class_of_the_municipal_feature(conn):
+    feats = layer_around_edges(conn, "Amsterdam", 5.0)
+    for f in feats:
+        f["properties"] = {"wegklasse": "fietspad"}
+    out = X.check_city(conn, "Amsterdam", pid(conn, "Amsterdam"), feats, info())
+    assert out["samples"][0]["municipal_properties"] == {"wegklasse": "fietspad"}
