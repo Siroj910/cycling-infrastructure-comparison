@@ -62,6 +62,10 @@ Pages: overview (four indicators and the spatial error result), cells, component
 source freshness, and gap review. A candidate gap is a mapped dead end within 30 m of another component; reviewing one
 is one form on its page. JSON for every query is at `/api/<query>`. See `docs/checkpoints/cp4.md`.
 
+```
+python -m bikecollect.crosscheck     # 50 sampled edges per city against the municipal layers -> results/crosscheck_<run>.json
+```
+
 ## Analysis
 
 ```

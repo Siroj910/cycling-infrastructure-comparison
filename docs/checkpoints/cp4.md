@@ -36,6 +36,9 @@ Saved outputs for the primary pair are in `results/queries/`; each file names th
 - A recheck is stored as a second review row; the dashboard shows how many kept their first status (target 9 of 10).
 - A candidate is a mapped discontinuity. It is not a proposed construction project.
 
+## Municipal cross-check
+`python -m bikecollect.crosscheck` draws 50 random facility edges per city (seed 50000310, edges with length counted in L), downloads the Amsterdam Loop- en fietsnetwerk and the Copenhagen `cykeldata_kk` layers, and records for each edge whether a municipal feature lies within 15 m of its midpoint. Output: `results/crosscheck_<run>.json` with every sampled edge and its outcome, the agreement rate and a Wilson 95% interval. A layer that cannot be downloaded is reported as unavailable (an Amsterdam key, if needed, is read from `AMSTERDAM_API_KEY` and never stored; a catalogue download can be used with `--file Amsterdam=path.geojson`). There is no pass mark; a disagreement is evidence for review, not proof of an error.
+
 ## Dashboard
 Overview, cells, components (SVG map: largest component blue, next four orange, rest grey, selected candidates ringed), quality and freshness, gap list and a review form per candidate. Errors give a 404 or 400 with a message; with no valid pair the pages say so.
 
@@ -56,10 +59,11 @@ Overview, cells, components (SVG map: largest component blue, next four orange, 
 | unknown query, run or candidate give 404; no valid pair says so | failure handling |
 | a review is saved from one form submission; invalid ones refused | workflow |
 | 30 page requests, 95th percentile under 2 s | performance |
+| Wilson interval, seeded sample, 15 m match rule, unavailable layer, layer paging | cross-check |
 
-83 tests pass.
+89 tests pass.
 
 ## Limits to state in the report
-- Municipal cross-check (50 random facility edges per city) and the 48-hour rechecks are not done yet.
+- The 48-hour rechecks are not done yet. The cross-check code is tested on fake layers; the real run depends on the municipal services being reachable.
 - Candidates are screened on mapped geometry only. Evidence for or against a gap comes from the reviewer, not from the program.
 - Same limits as checkpoint 3: two fixed windows, mapped density reflects mapping conventions, protection means separated in the map.

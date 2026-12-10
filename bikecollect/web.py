@@ -8,7 +8,9 @@ from collections import defaultdict
 
 from flask import Flask, Response, abort, g, jsonify, redirect, render_template, request, send_from_directory, url_for
 
-from . import db as D, gaps as G, query as Q
+from pyproj import Transformer
+
+from . import config as C, db as D, gaps as G, query as Q
 
 CITIES = ("Amsterdam", "Copenhagen")
 COLORS = {1: "#1b6ca8", "other": "#e67e22", "small": "#999999"}
@@ -107,6 +109,9 @@ def create_app(db_path=D.DEFAULT_DB, results_dir="results"):
                     FROM network_edges e JOIN edge_facilities f ON f.run_id = e.run_id AND f.edge_id = e.edge_id
                     WHERE e.run_id = ? AND (e.start_node_id IN (?, ?) OR e.end_node_id IN (?, ?))""",
                                        (cand["run_id"],) + (cand["node_a"], cand["node_b"] or cand["node_a"]) * 2)]
+        back = Transformer.from_crs(C.CITIES[cand["city"]]["epsg"], 4326, always_xy=True)
+        for n in nodes:
+            n["lon"], n["lat"] = back.transform(n["x"], n["y"])
         reviews = [dict(r) for r in c.execute("SELECT * FROM gap_candidate_reviews WHERE run_id = ? AND candidate_id = ? ORDER BY review_id",
                                               (cand["run_id"], candidate_id))]
         return dict(cand=dict(cand), nodes=nodes, ways=ways, reviews=reviews, statuses=G.STATUSES)

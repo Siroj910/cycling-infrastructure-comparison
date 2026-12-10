@@ -52,3 +52,11 @@ Commits up to 28 Oct 2026 made with AI help carry a `Co-Authored-By: Claude` tra
 - **Found and fixed:** a failed run against the shared database left a stale journal; I checked it, restored the database and kept the old journal in `_to_delete/`. The database is derived data and can be rebuilt with `load --all`.
 - **Checked:** dashboard pages and API on the real data (95th percentile 0.03 s); candidates on real data: Amsterdam 172, Copenhagen 89 mapped candidates, 20 selected per city.
 - **My review / changes:** _to fill in_
+
+## 2026-12-10 (Thu), late evening
+
+- **Tool:** Claude (Anthropic), chat session.
+- **Asked:** add the municipal cross-check from my approved proposal and make gap review easier.
+- **Produced:** `bikecollect/crosscheck.py` (seeded 50-edge sample per city, 15 m rule, Wilson interval), `tests/test_crosscheck.py` (6 tests), OSM links on the gap review page. 89 tests pass.
+- **Limit:** Claude could not reach the municipal services from its own environment, so the code is tested on fake layers only; I run it on my Mac.
+- **My review / changes:** _to fill in_
