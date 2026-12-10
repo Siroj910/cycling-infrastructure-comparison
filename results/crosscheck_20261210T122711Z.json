@@ -1,0 +1,1324 @@
+{
+ "cities": {
+  "Amsterdam": {
+   "agreement": 1.0,
+   "checked": 50,
+   "layer": {
+    "features_downloaded": 4317,
+    "features_in_window": 4317,
+    "licence": "CC BY 4.0",
+    "requests": 50,
+    "retrieved_utc": "2026-12-10T17:03:57Z",
+    "sha256": "422fade70b36ad2648733abbb3254ac3f943de97fe37c6a6959424b1b46dda26",
+    "source": "Loop- en fietsnetwerk, edges (WFS, box around each sampled edge)"
+   },
+   "matches": 50,
+   "matches_nearest_is_footpath_class": 0,
+   "processing_run": "20261210T122711Z_Amsterdam_2_p_3a438000",
+   "samples": [
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "117815405:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 117815405,
+     "x": 629730.9,
+     "y": 5801229.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "10210239:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 10210239,
+     "x": 630384.2,
+     "y": 5801327.4
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "9510092:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 9510092,
+     "x": 629880.2,
+     "y": 5800592.3
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "499086653:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 499086653,
+     "x": 632043.8,
+     "y": 5803588.6
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "122380067:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 122380067,
+     "x": 626175.5,
+     "y": 5803045.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "91394333:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 91394333,
+     "x": 625391.4,
+     "y": 5803580.3
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "1320959971:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 1320959971,
+     "x": 628852.6,
+     "y": 5805363.2
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "444752998:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 444752998,
+     "x": 624981.4,
+     "y": 5805967.7
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "424096744:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 424096744,
+     "x": 630505.5,
+     "y": 5807975.4
+    },
+    {
+     "categories": "road_lane",
+     "distance_m": 0.0,
+     "edge_id": "708089523:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_residential"
+     },
+     "outcome": "match",
+     "way_id": 708089523,
+     "x": 628553.9,
+     "y": 5802158.9
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "389737997:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 389737997,
+     "x": 628371.3,
+     "y": 5800602.9
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "95930510:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 95930510,
+     "x": 626614.3,
+     "y": 5801054.7
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "136124605:28",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 136124605,
+     "x": 632635.5,
+     "y": 5802457.6
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "312099070:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 312099070,
+     "x": 629061.3,
+     "y": 5800646.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "1225077005:3",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 1225077005,
+     "x": 626925.7,
+     "y": 5801958.6
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "27017868:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 27017868,
+     "x": 630036.1,
+     "y": 5806859.5
+    },
+    {
+     "categories": "road_lane",
+     "distance_m": 0.0,
+     "edge_id": "311909136:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_tertiary"
+     },
+     "outcome": "match",
+     "way_id": 311909136,
+     "x": 628615.2,
+     "y": 5804225.9
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "1530692796:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 1530692796,
+     "x": 632200.4,
+     "y": 5801539.4
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "136513280:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 136513280,
+     "x": 631823.0,
+     "y": 5804090.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "27311769:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 27311769,
+     "x": 629573.8,
+     "y": 5803195.4
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "118021795:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 118021795,
+     "x": 625651.9,
+     "y": 5805441.7
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "115731847:14",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 115731847,
+     "x": 630985.9,
+     "y": 5806046.4
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "37547188:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 37547188,
+     "x": 625381.9,
+     "y": 5801794.7
+    },
+    {
+     "categories": "shared_path",
+     "distance_m": 0.0,
+     "edge_id": "41177692:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_path"
+     },
+     "outcome": "match",
+     "way_id": 41177692,
+     "x": 631649.1,
+     "y": 5802482.2
+    },
+    {
+     "categories": "road_lane",
+     "distance_m": 0.0,
+     "edge_id": "467752359:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_tertiary"
+     },
+     "outcome": "match",
+     "way_id": 467752359,
+     "x": 628036.4,
+     "y": 5805735.6
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "118456714:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 118456714,
+     "x": 627905.0,
+     "y": 5802603.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "119330157:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 119330157,
+     "x": 627380.6,
+     "y": 5804116.9
+    },
+    {
+     "categories": "cycle_street",
+     "distance_m": 0.0,
+     "edge_id": "813900375:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_tertiary"
+     },
+     "outcome": "match",
+     "way_id": 813900375,
+     "x": 626552.7,
+     "y": 5803977.2
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "1115727997:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 1115727997,
+     "x": 628453.9,
+     "y": 5802326.7
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "221261839:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 221261839,
+     "x": 627052.3,
+     "y": 5803824.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "118600928:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 118600928,
+     "x": 632363.8,
+     "y": 5806745.2
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "1071375603:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 1071375603,
+     "x": 625779.1,
+     "y": 5804306.9
+    },
+    {
+     "categories": "road_lane",
+     "distance_m": 0.0,
+     "edge_id": "146068307:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_tertiary"
+     },
+     "outcome": "match",
+     "way_id": 146068307,
+     "x": 628818.2,
+     "y": 5803780.0
+    },
+    {
+     "categories": "crossing",
+     "distance_m": 0.0,
+     "edge_id": "603120821:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 603120821,
+     "x": 630764.6,
+     "y": 5801224.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "7378821:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 7378821,
+     "x": 626757.3,
+     "y": 5805507.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "1135013678:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 1135013678,
+     "x": 626487.1,
+     "y": 5801510.9
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "628385629:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 628385629,
+     "x": 629720.5,
+     "y": 5807084.4
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "55783824:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 55783824,
+     "x": 631351.8,
+     "y": 5807110.7
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "243446061:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 243446061,
+     "x": 628176.5,
+     "y": 5800659.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "1535683953:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 1535683953,
+     "x": 631417.5,
+     "y": 5801466.2
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "144451998:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 144451998,
+     "x": 630811.0,
+     "y": 5802702.9
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "119308608:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 119308608,
+     "x": 632522.8,
+     "y": 5803551.6
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "1090547014:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 1090547014,
+     "x": 632715.7,
+     "y": 5802399.5
+    },
+    {
+     "categories": "crossing",
+     "distance_m": 0.0,
+     "edge_id": "1135301410:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 1135301410,
+     "x": 626499.4,
+     "y": 5801597.3
+    },
+    {
+     "categories": "road_lane",
+     "distance_m": 0.0,
+     "edge_id": "7373750:4",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_residential"
+     },
+     "outcome": "match",
+     "way_id": 7373750,
+     "x": 627581.9,
+     "y": 5802981.7
+    },
+    {
+     "categories": "road_lane",
+     "distance_m": 0.0,
+     "edge_id": "1035377956:3",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_tertiary"
+     },
+     "outcome": "match",
+     "way_id": 1035377956,
+     "x": 627739.3,
+     "y": 5803665.7
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "59229067:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 59229067,
+     "x": 631672.9,
+     "y": 5803613.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "1394243575:1",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 1394243575,
+     "x": 629133.8,
+     "y": 5804810.2
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "584031680:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 584031680,
+     "x": 632662.8,
+     "y": 5801034.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.0,
+     "edge_id": "43278114:0",
+     "municipal_properties": {
+      "indicatie_voet_fiets": true,
+      "wegklasse": "osm_cycleway"
+     },
+     "outcome": "match",
+     "way_id": 43278114,
+     "x": 631591.3,
+     "y": 5802954.6
+    }
+   ],
+   "unavailable": 0,
+   "wilson95": [
+    0.9286,
+    1.0
+   ]
+  },
+  "Copenhagen": {
+   "agreement": 0.8,
+   "checked": 50,
+   "layer": {
+    "features_downloaded": 3386,
+    "features_in_window": 2885,
+    "licence": "CC BY 4.0",
+    "retrieved_utc": "2026-12-10T17:03:59Z",
+    "sha256": "883f7aac9d672f05512fe1a60962602b64d42e524b20923bf4e6239003da5f12",
+    "source": "k101:cykeldata_kk"
+   },
+   "matches": 40,
+   "matches_nearest_is_footpath_class": 0,
+   "processing_run": "20261210T122711Z_Copenhagen_2_p_3a438000",
+   "samples": [
+    {
+     "categories": "separate_path",
+     "distance_m": 33.4,
+     "edge_id": "1321467043:5",
+     "municipal_properties": null,
+     "outcome": "no_municipal_feature_within_15m",
+     "way_id": 1321467043,
+     "x": 346265.2,
+     "y": 6170276.7
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 191.4,
+     "edge_id": "105620896:0",
+     "municipal_properties": null,
+     "outcome": "no_municipal_feature_within_15m",
+     "way_id": 105620896,
+     "x": 343171.8,
+     "y": 6174043.2
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 358.9,
+     "edge_id": "154348726:0",
+     "municipal_properties": null,
+     "outcome": "no_municipal_feature_within_15m",
+     "way_id": 154348726,
+     "x": 343248.1,
+     "y": 6173148.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 39.9,
+     "edge_id": "27001525:0",
+     "municipal_properties": null,
+     "outcome": "no_municipal_feature_within_15m",
+     "way_id": 27001525,
+     "x": 349187.2,
+     "y": 6173469.0
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 0.2,
+     "edge_id": "27519552:1",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 27519552,
+     "x": 345176.6,
+     "y": 6168808.4
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 5.2,
+     "edge_id": "77628809:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 77628809,
+     "x": 347308.4,
+     "y": 6173566.3
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 0.6,
+     "edge_id": "161661574:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 161661574,
+     "x": 348180.8,
+     "y": 6172599.6
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 60.6,
+     "edge_id": "697140875:0",
+     "municipal_properties": null,
+     "outcome": "no_municipal_feature_within_15m",
+     "way_id": 697140875,
+     "x": 345705.0,
+     "y": 6170826.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 12.3,
+     "edge_id": "772254442:4",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 772254442,
+     "x": 348773.5,
+     "y": 6171979.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 12.8,
+     "edge_id": "419983482:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 419983482,
+     "x": 346892.9,
+     "y": 6175982.3
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 10.4,
+     "edge_id": "285594216:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 285594216,
+     "x": 344423.2,
+     "y": 6175084.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 13.7,
+     "edge_id": "725841373:17",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 725841373,
+     "x": 349120.5,
+     "y": 6170169.9
+    },
+    {
+     "categories": "shared_path",
+     "distance_m": 0.4,
+     "edge_id": "1339404032:0",
+     "municipal_properties": {
+      "kategori": "Cykelmulighed",
+      "under_kategori": "Gr\u00f8n"
+     },
+     "outcome": "match",
+     "way_id": 1339404032,
+     "x": 348064.2,
+     "y": 6169402.0
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 0.3,
+     "edge_id": "1197648787:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 1197648787,
+     "x": 348008.9,
+     "y": 6170779.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.7,
+     "edge_id": "977647033:0",
+     "municipal_properties": {
+      "kategori": "Gr\u00f8n",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 977647033,
+     "x": 345836.0,
+     "y": 6169543.7
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 1.7,
+     "edge_id": "1343560295:6",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1343560295,
+     "x": 344936.4,
+     "y": 6176010.4
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 0.3,
+     "edge_id": "1356542852:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 1356542852,
+     "x": 346168.6,
+     "y": 6175485.9
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 0.7,
+     "edge_id": "1127978886:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1127978886,
+     "x": 348260.3,
+     "y": 6172699.0
+    },
+    {
+     "categories": "shared_path",
+     "distance_m": 0.3,
+     "edge_id": "609306006:1",
+     "municipal_properties": {
+      "kategori": "Gr\u00f8n",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 609306006,
+     "x": 344805.9,
+     "y": 6169036.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 2.3,
+     "edge_id": "1354127990:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1354127990,
+     "x": 345200.1,
+     "y": 6170044.8
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 4.5,
+     "edge_id": "1081381423:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 1081381423,
+     "x": 346742.8,
+     "y": 6173976.1
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 442.7,
+     "edge_id": "361179041:0",
+     "municipal_properties": null,
+     "outcome": "no_municipal_feature_within_15m",
+     "way_id": 361179041,
+     "x": 345155.7,
+     "y": 6172918.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 3.6,
+     "edge_id": "1137024755:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1137024755,
+     "x": 348585.7,
+     "y": 6176126.2
+    },
+    {
+     "categories": "shared_path",
+     "distance_m": 2.6,
+     "edge_id": "658863241:2",
+     "municipal_properties": {
+      "kategori": "Gr\u00f8n",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 658863241,
+     "x": 346153.2,
+     "y": 6169753.1
+    },
+    {
+     "categories": "shared_path",
+     "distance_m": 85.0,
+     "edge_id": "42985773:0",
+     "municipal_properties": null,
+     "outcome": "no_municipal_feature_within_15m",
+     "way_id": 42985773,
+     "x": 347066.6,
+     "y": 6170000.1
+    },
+    {
+     "categories": "road_lane",
+     "distance_m": 46.5,
+     "edge_id": "3576421:27",
+     "municipal_properties": null,
+     "outcome": "no_municipal_feature_within_15m",
+     "way_id": 3576421,
+     "x": 348216.7,
+     "y": 6169605.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 2.0,
+     "edge_id": "1356542769:0",
+     "municipal_properties": {
+      "kategori": "Gr\u00f8n",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 1356542769,
+     "x": 345542.8,
+     "y": 6176158.5
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 0.2,
+     "edge_id": "1110593700:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1110593700,
+     "x": 347274.9,
+     "y": 6173418.4
+    },
+    {
+     "categories": "crossing",
+     "distance_m": 3.8,
+     "edge_id": "1144294266:1",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1144294266,
+     "x": 348299.9,
+     "y": 6174510.9
+    },
+    {
+     "categories": "shared_path",
+     "distance_m": 11.8,
+     "edge_id": "1060882570:0",
+     "municipal_properties": {
+      "kategori": "Gr\u00f8n",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1060882570,
+     "x": 346094.2,
+     "y": 6170415.2
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 39.5,
+     "edge_id": "305286924:0",
+     "municipal_properties": null,
+     "outcome": "no_municipal_feature_within_15m",
+     "way_id": 305286924,
+     "x": 346794.7,
+     "y": 6175032.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 15.5,
+     "edge_id": "1060882571:3",
+     "municipal_properties": null,
+     "outcome": "no_municipal_feature_within_15m",
+     "way_id": 1060882571,
+     "x": 346191.8,
+     "y": 6170363.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 6.4,
+     "edge_id": "976929859:0",
+     "municipal_properties": {
+      "kategori": "Gr\u00f8n",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 976929859,
+     "x": 350407.6,
+     "y": 6171807.4
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 6.3,
+     "edge_id": "1343560296:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1343560296,
+     "x": 344921.7,
+     "y": 6176040.1
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 6.3,
+     "edge_id": "1343560250:0",
+     "municipal_properties": {
+      "kategori": "Supercykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1343560250,
+     "x": 345230.2,
+     "y": 6175575.2
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 3.1,
+     "edge_id": "1276313681:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 1276313681,
+     "x": 343749.9,
+     "y": 6171128.9
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 7.0,
+     "edge_id": "1363850415:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1363850415,
+     "x": 343296.5,
+     "y": 6169998.4
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 1.9,
+     "edge_id": "1371184071:10",
+     "municipal_properties": {
+      "kategori": "Gr\u00f8n",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 1371184071,
+     "x": 347120.4,
+     "y": 6171074.4
+    },
+    {
+     "categories": "crossing",
+     "distance_m": 10.3,
+     "edge_id": "1133328688:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1133328688,
+     "x": 343781.8,
+     "y": 6169878.0
+    },
+    {
+     "categories": "road_lane",
+     "distance_m": 0.2,
+     "edge_id": "335434283:0",
+     "municipal_properties": {
+      "kategori": "Supercykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 335434283,
+     "x": 345188.6,
+     "y": 6171401.4
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 6.8,
+     "edge_id": "741128907:1",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 741128907,
+     "x": 344542.1,
+     "y": 6175095.5
+    },
+    {
+     "categories": "road_lane",
+     "distance_m": 4.4,
+     "edge_id": "1352158391:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 1352158391,
+     "x": 346737.7,
+     "y": 6172947.2
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 3.6,
+     "edge_id": "1429847932:0",
+     "municipal_properties": {
+      "kategori": "Supercykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1429847932,
+     "x": 343537.8,
+     "y": 6173473.7
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 2.7,
+     "edge_id": "36523272:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 36523272,
+     "x": 347254.4,
+     "y": 6173596.7
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 0.1,
+     "edge_id": "497017397:0",
+     "municipal_properties": {
+      "kategori": "Supercykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 497017397,
+     "x": 348416.7,
+     "y": 6168921.5
+    },
+    {
+     "categories": "separate_path",
+     "distance_m": 0.2,
+     "edge_id": "1550836169:0",
+     "municipal_properties": {
+      "kategori": "Gr\u00f8n",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1550836169,
+     "x": 343769.0,
+     "y": 6170243.9
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 7.9,
+     "edge_id": "455570537:0",
+     "municipal_properties": {
+      "kategori": "Cykelsti",
+      "under_kategori": "P"
+     },
+     "outcome": "match",
+     "way_id": 455570537,
+     "x": 344103.2,
+     "y": 6175653.2
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 0.5,
+     "edge_id": "78804884:0",
+     "municipal_properties": {
+      "kategori": "Supercykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 78804884,
+     "x": 345035.2,
+     "y": 6174911.9
+    },
+    {
+     "categories": "crossing",
+     "distance_m": 11.0,
+     "edge_id": "1144535181:4",
+     "municipal_properties": {
+      "kategori": "Supercykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 1144535181,
+     "x": 348206.0,
+     "y": 6174551.2
+    },
+    {
+     "categories": "road_track",
+     "distance_m": 14.2,
+     "edge_id": "146459062:2",
+     "municipal_properties": {
+      "kategori": "Supercykelsti",
+      "under_kategori": null
+     },
+     "outcome": "match",
+     "way_id": 146459062,
+     "x": 345592.2,
+     "y": 6173655.1
+    }
+   ],
+   "unavailable": 0,
+   "wilson95": [
+    0.6696,
+    0.8876
+   ]
+  }
+ },
+ "collection_run": "20261210T122711Z",
+ "created_utc": "2026-12-10T17:03:59Z",
+ "match_distance_m": 15.0,
+ "note": "A disagreement is evidence for review, not proof that either source is wrong.",
+ "seed": 50000310
+}
