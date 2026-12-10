@@ -7,9 +7,10 @@ read from the environment variable AMSTERDAM_API_KEY and is never stored. A laye
 as unavailable; it is not replaced by anything else. Neither source is ground truth, so there is no pass mark.
 """
 import argparse, hashlib, json, math, os, random, sys, time
+from urllib.parse import quote
 from datetime import datetime, timezone
 
-from shapely.geometry import LineString, Point, shape
+from shapely.geometry import LineString, Point, box, shape
 from shapely.strtree import STRtree
 
 from . import config as C, db as D
@@ -50,13 +51,55 @@ def http_get(url, headers=None):
     return r.status_code, r.content, dict(r.headers)
 
 
-def fetch_layer(city, get=http_get, max_pages=500):
+def window_lonlat(city, margin_m=200.0):
+    """South-west and north-east corner (lon, lat) of the city's context window, with a small margin."""
+    from pyproj import Transformer
+    area = Area.for_city(city)
+    h = area.context_half + margin_m
+    back = Transformer.from_crs(C.CITIES[city]["epsg"], 4326, always_xy=True)
+    (w, s_), (e, n) = back.transform(area.x0 - h, area.y0 - h), back.transform(area.x0 + h, area.y0 + h)
+    return (min(w, e), min(s_, n), max(w, e), max(s_, n))
+
+
+def amsterdam_variants(window):
+    """Ways to ask the DSO API for the features inside a window: coordinate order and Accept-Crs header."""
+    w, s_, e, n = window
+    def wkt(a, b, c, d, swap):
+        pt = (lambda x, y: f"{y} {x}") if swap else (lambda x, y: f"{x} {y}")
+        return "POLYGON((" + ",".join(pt(x, y) for x, y in ((a, b), (c, b), (c, d), (a, d), (a, b))) + "))"
+    for swap in (False, True):
+        for crs in ("EPSG:4326", None):
+            yield f"lon-lat order {'swapped' if swap else 'normal'}, Accept-Crs {crs}", \
+                f"geometrie[intersects]={quote(wkt(w, s_, e, n, swap), safe='(),')}", ({"Accept-Crs": crs} if crs else {})
+
+
+def probe_amsterdam(get, base, window, headers):
+    """Pick the first filter variant that returns features inside the window. Returns (query, extra headers)."""
+    tried = []
+    for label, query, extra in amsterdam_variants(window):
+        status, body, _ = get(f"{base}&_pageSize=1&{query}", {**headers, **extra})
+        tried.append(f"{label}: HTTP {status}")
+        if status != 200:
+            continue
+        try:
+            items, _ = layer_items(json.loads(body))
+        except ValueError:
+            continue
+        if any((g := feature_geometry(f)) is not None and g.intersects(box(*window)) for f in items):
+            return query, extra
+    raise RuntimeError("Amsterdam: no spatial filter variant returned features in the window (" + "; ".join(tried) + ")")
+
+
+def fetch_layer(city, get=http_get, max_pages=500, window=None):
     """Download one municipal layer as GeoJSON features. Returns (features, info). Raises RuntimeError if unavailable."""
     headers = {}
     key = os.environ.get("AMSTERDAM_API_KEY")
     if city == "Amsterdam" and key:
         headers["X-Api-Key"] = key
     url, features, raw_hash = SOURCES[city]["url"], [], hashlib.sha256()
+    if city == "Amsterdam" and window is not None:
+        query, extra = probe_amsterdam(get, url, window, headers)
+        url, headers = f"{url}&{query}", {**headers, **extra}
     for page in range(1, max_pages + 1):
         for attempt, wait in enumerate((0, 5, 20, 60)):
             time.sleep(wait if wait else (PAGE_PAUSE_S if page > 1 else 0))
@@ -201,7 +244,7 @@ def main(argv=None):
     layers = {}
     for city in CITY_ORDER:
         try:
-            layers[city] = read_layer(files[city]) if city in files else fetch_layer(city)
+            layers[city] = read_layer(files[city]) if city in files else fetch_layer(city, window=window_lonlat(city))
         except Exception as e:
             print(f"{city}: layer unavailable ({e})")
             layers[city] = (None, {"source": SOURCES[city]["name"], "error": str(e), "retrieved_utc": utc()})

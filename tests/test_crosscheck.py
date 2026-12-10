@@ -102,3 +102,29 @@ def test_next_page_link_is_found_in_object_or_list_form():
     assert X._next_url([{"rel": "self", "href": "s"}, {"rel": "next", "href": "n"}]) == "n"
     assert X._next_url([{"rel": "self", "href": "s"}]) is None and X._next_url(None) is None
     assert X.layer_items({"features": [1], "_embedded": [9]})[0] == [1]
+
+
+def test_amsterdam_filter_variant_is_found_by_probing_and_used_for_every_page(monkeypatch):
+    monkeypatch.setattr(X.time, "sleep", lambda s: None)
+    X.SOURCES["Amsterdam"]["url"] = "https://x/edges?_format=geojson"
+    win = X.window_lonlat("Amsterdam")
+    inside = {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[4.9, 52.37], [4.91, 52.371]]}}
+    seen = []
+
+    def get(url, headers):
+        seen.append((url, headers))
+        good = "lon-lat" and "Accept-Crs" in headers and "POLYGON((4." in url.replace("%20", " ")
+        if not good:
+            return 400, b"{}", {}
+        page2 = "page=2" in url
+        doc = {"features": [] if page2 else [inside], "_links": {"next": {"href": url + "&page=2"}} if not page2 else {}}
+        return 200, json.dumps(doc).encode(), {}
+
+    feats, meta = X.fetch_layer("Amsterdam", get=get, window=win)
+    assert len(feats) == 1 and all("geometrie[intersects]" in u for u, _ in seen)
+    assert all(h.get("Accept-Crs") == "EPSG:4326" for u, h in seen[-2:])
+
+
+def test_probe_reports_every_variant_when_none_works():
+    with pytest.raises(RuntimeError, match="no spatial filter variant"):
+        X.probe_amsterdam(lambda url, h: (400, b"", {}), "https://x/edges?_format=geojson", X.window_lonlat("Amsterdam"), {})
