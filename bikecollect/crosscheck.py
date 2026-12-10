@@ -10,7 +10,7 @@ import argparse, hashlib, json, math, os, random, sys, time
 from urllib.parse import quote
 from datetime import datetime, timezone
 
-from shapely.geometry import LineString, Point, box, shape
+from shapely.geometry import LineString, shape
 from shapely.strtree import STRtree
 
 from . import config as C, db as D
@@ -51,60 +51,50 @@ def http_get(url, headers=None):
     return r.status_code, r.content, dict(r.headers)
 
 
-def window_lonlat(city, margin_m=200.0):
-    """South-west and north-east corner (lon, lat) of the city's context window, with a small margin."""
-    from pyproj import Transformer
-    area = Area.for_city(city)
-    h = area.context_half + margin_m
-    back = Transformer.from_crs(C.CITIES[city]["epsg"], 4326, always_xy=True)
-    (w, s_), (e, n) = back.transform(area.x0 - h, area.y0 - h), back.transform(area.x0 + h, area.y0 + h)
-    return (min(w, e), min(s_, n), max(w, e), max(s_, n))
+def fetch_amsterdam_near(get, points_lonlat, radius_m=25.0, page_size=1000):
+    """Amsterdam features within radius_m of each point (one small WFS box request per point), as WGS84 features.
 
-
-def fetch_amsterdam_wfs(get, window, page_size=5000, max_pages=100):
-    """Amsterdam features inside the window from the WFS service (box filter, national grid), as WGS84 GeoJSON features."""
+    The Amsterdam layer is cut into pieces a few metres long, so a whole study window holds far more features than
+    the service will page through; only the neighbourhood of each sampled edge is needed."""
     from pyproj import Transformer
     from shapely.geometry import mapping
     from shapely.ops import transform
     fwd = Transformer.from_crs(4326, 28992, always_xy=True)
     back = Transformer.from_crs(28992, 4326, always_xy=True)
-    (x0, y0), (x1, y1) = fwd.transform(window[0], window[1]), fwd.transform(window[2], window[3])
     base = ("https://api.data.amsterdam.nl/v1/wfs/loopfietsnetwerk?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=edges"
-            "&OUTPUTFORMAT=geojson&SRSNAME=urn:ogc:def:crs:EPSG::28992"
-            f"&BBOX={min(x0, x1):.0f},{min(y0, y1):.0f},{max(x0, x1):.0f},{max(y0, y1):.0f},urn:ogc:def:crs:EPSG::28992&COUNT={page_size}")
+            f"&OUTPUTFORMAT=geojson&SRSNAME=urn:ogc:def:crs:EPSG::28992&COUNT={page_size}")
     headers = {"X-Api-Key": os.environ["AMSTERDAM_API_KEY"]} if os.environ.get("AMSTERDAM_API_KEY") else {}
     seen, out, raw_hash = set(), [], hashlib.sha256()
-    for page in range(max_pages):
-        status, body, _ = get(f"{base}&STARTINDEX={page * page_size}", headers)
+    for n, (lon, lat) in enumerate(points_lonlat):
+        if n:
+            time.sleep(PAGE_PAUSE_S)
+        x, y = fwd.transform(lon, lat)
+        box_rd = f"{x - radius_m:.0f},{y - radius_m:.0f},{x + radius_m:.0f},{y + radius_m:.0f}"
+        status, body, _ = get(f"{base}&BBOX={box_rd},urn:ogc:def:crs:EPSG::28992", headers)
         if status != 200:
             snippet = body[:200].decode("utf-8", "replace") if body else ""
-            raise RuntimeError(f"Amsterdam: HTTP {status} on WFS page {page + 1}: {snippet}")
+            raise RuntimeError(f"Amsterdam: HTTP {status} on WFS request {n + 1} of {len(points_lonlat)}: {snippet}")
         raw_hash.update(body)
         items = json.loads(body).get("features", [])
+        if len(items) >= page_size:
+            raise RuntimeError(f"Amsterdam: request {n + 1} returned {len(items)} features, the page limit; the box is too large")
         for f in items:
             if f.get("id") in seen or not f.get("geometry"):
                 continue
             seen.add(f.get("id"))
             g = transform(back.transform, shape(f["geometry"]))
             out.append({"type": "Feature", "id": f.get("id"), "properties": f.get("properties") or {}, "geometry": mapping(g)})
-        if len(items) < page_size:
-            break
-        time.sleep(PAGE_PAUSE_S)
-    if not out:
-        raise RuntimeError("Amsterdam: the WFS service returned no features in the window")
-    return out, {"source": "Loop- en fietsnetwerk, edges (WFS, box filter)", "licence": SOURCES["Amsterdam"]["licence"],
-                 "retrieved_utc": utc(), "features_downloaded": len(out), "sha256": raw_hash.hexdigest()}
+    return out, {"source": "Loop- en fietsnetwerk, edges (WFS, box around each sampled edge)", "licence": SOURCES["Amsterdam"]["licence"],
+                 "retrieved_utc": utc(), "features_downloaded": len(out), "requests": len(points_lonlat), "sha256": raw_hash.hexdigest()}
 
 
-def fetch_layer(city, get=http_get, max_pages=500, window=None):
+def fetch_layer(city, get=http_get, max_pages=500):
     """Download one municipal layer as GeoJSON features. Returns (features, info). Raises RuntimeError if unavailable."""
     headers = {}
     key = os.environ.get("AMSTERDAM_API_KEY")
     if city == "Amsterdam" and key:
         headers["X-Api-Key"] = key
     url, features, raw_hash = SOURCES[city]["url"], [], hashlib.sha256()
-    if city == "Amsterdam" and window is not None:
-        return fetch_amsterdam_wfs(get, window)
     for page in range(1, max_pages + 1):
         for attempt, wait in enumerate((0, 5, 20, 60)):
             time.sleep(wait if wait else (PAGE_PAUSE_S if page > 1 else 0))
@@ -186,6 +176,17 @@ def municipal_lines(features, area):
     return lines, props
 
 
+def sample_points_lonlat(conn, city, processing_run, seed=C.SEED):
+    """Midpoints (lon, lat) of the sampled edges."""
+    from pyproj import Transformer
+    back = Transformer.from_crs(C.CITIES[city]["epsg"], 4326, always_xy=True)
+    pts = []
+    for r in sample_edges(conn, processing_run, seed):
+        m = LineString(json.loads(r["geometry_json"])).interpolate(0.5, normalized=True)
+        pts.append(back.transform(m.x, m.y))
+    return pts
+
+
 def sample_edges(conn, processing_run, seed=C.SEED, n=SAMPLE):
     """50 random edges that carry a facility counted in L and have core length (seeded, ordered by edge id)."""
     rows = conn.execute("""SELECT e.edge_id, e.way_id, e.geometry_json, GROUP_CONCAT(DISTINCT f.category) AS categories
@@ -213,8 +214,10 @@ def check_city(conn, city, processing_run, features, info, seed=C.SEED):
                     "x": round(mid.x, 1), "y": round(mid.y, 1), "distance_m": None if d is None else round(d, 1),
                     "outcome": "match" if d is not None and d <= MATCH_M else "no_municipal_feature_within_15m"})
     k = sum(o["outcome"] == "match" for o in out)
+    foot = sum(1 for o in out if o["outcome"] == "match" and any("voet" in str(v).lower() or "footway" in str(v).lower()
+                                                                for v in (o["municipal_properties"] or {}).values()))
     info = {**info, "features_in_window": len(lines)}
-    return {"layer": info, "checked": len(out), "unavailable": 0, "matches": k,
+    return {"layer": info, "checked": len(out), "unavailable": 0, "matches": k, "matches_nearest_is_footpath_class": foot,
             "agreement": round(k / len(out), 4) if out else None, "wilson95": wilson(k, len(out)), "samples": out}
 
 
@@ -252,7 +255,19 @@ def main(argv=None):
     layers = {}
     for city in CITY_ORDER:
         try:
-            layers[city] = read_layer(files[city]) if city in files else fetch_layer(city, window=window_lonlat(city))
+            if city in files:
+                layers[city] = read_layer(files[city])
+            elif city == "Amsterdam":
+                pr = conn.execute("""SELECT pr.run_id FROM processing_runs pr JOIN snapshots s ON s.snapshot_id = pr.snapshot_id
+                                     WHERE s.run_id = ? AND s.city = ? AND s.pair_valid = 1""", (run_id, city)).fetchone()
+                if pr is None:
+                    raise LookupError(f"no processing run for {city}; run python -m bikecollect.analyse first")
+                layers[city] = fetch_amsterdam_near(http_get, sample_points_lonlat(conn, city, pr[0]))
+            else:
+                layers[city] = fetch_layer(city)
+        except LookupError as e:
+            print(e)
+            return 1
         except Exception as e:
             print(f"{city}: layer unavailable ({e})")
             layers[city] = (None, {"source": SOURCES[city]["name"], "error": str(e), "retrieved_utc": utc()})

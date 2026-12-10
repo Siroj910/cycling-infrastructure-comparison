@@ -104,9 +104,9 @@ def test_next_page_link_is_found_in_object_or_list_form():
     assert X.layer_items({"features": [1], "_embedded": [9]})[0] == [1]
 
 
-def test_amsterdam_wfs_download_pages_dedupes_and_converts_to_longitude_latitude():
+def test_amsterdam_download_asks_for_a_small_box_around_each_point_and_converts_coordinates(monkeypatch):
     from pyproj import Transformer
-    win = X.window_lonlat("Amsterdam")
+    monkeypatch.setattr(X.time, "sleep", lambda s: None)
     x, y = Transformer.from_crs(4326, 28992, always_xy=True).transform(4.9, 52.37)
 
     def feat(i):
@@ -116,19 +116,28 @@ def test_amsterdam_wfs_download_pages_dedupes_and_converts_to_longitude_latitude
 
     def get(url, headers):
         urls.append(url)
-        page = [feat(0), feat(1)] if "STARTINDEX=0" in url else [feat(1), feat(2)] if "STARTINDEX=2" in url else []
-        return 200, json.dumps({"features": page}).encode(), {}
+        return 200, json.dumps({"features": [feat(0), feat(1)]}).encode(), {}
 
-    feats, meta = X.fetch_amsterdam_wfs(get, win, page_size=2)
-    assert [f["id"] for f in feats] == ["edges.0", "edges.1", "edges.2"] and meta["features_downloaded"] == 3
+    feats, meta = X.fetch_amsterdam_near(get, [(4.9, 52.37), (4.9001, 52.37)])
+    assert [f["id"] for f in feats] == ["edges.0", "edges.1"] and meta["requests"] == 2
     lon, lat = feats[0]["geometry"]["coordinates"][0]
     assert lon == pytest.approx(4.9, abs=0.001) and lat == pytest.approx(52.37, abs=0.001)
-    assert all("BBOX=" in u and "EPSG::28992" in u for u in urls) and len(urls) == 3
+    assert len(urls) == 2 and all("BBOX=" in u and "EPSG::28992" in u for u in urls)
 
 
-def test_amsterdam_wfs_errors_are_reported_with_the_service_message():
-    with pytest.raises(RuntimeError, match="HTTP 400 on WFS page 1: bad"):
-        X.fetch_amsterdam_wfs(lambda url, h: (400, b"bad", {}), X.window_lonlat("Amsterdam"))
+def test_amsterdam_download_reports_service_errors_and_oversized_answers(monkeypatch):
+    monkeypatch.setattr(X.time, "sleep", lambda s: None)
+    with pytest.raises(RuntimeError, match="HTTP 400 on WFS request 1 of 1: bad"):
+        X.fetch_amsterdam_near(lambda url, h: (400, b"bad", {}), [(4.9, 52.37)])
+    full = json.dumps({"features": [{"id": i, "geometry": {"type": "Point", "coordinates": [0, 0]}} for i in range(5)]}).encode()
+    with pytest.raises(RuntimeError, match="page limit"):
+        X.fetch_amsterdam_near(lambda url, h: (200, full, {}), [(4.9, 52.37)], page_size=5)
+
+
+def test_sample_points_match_the_sampled_edges(conn):
+    pts = X.sample_points_lonlat(conn, "Amsterdam", pid(conn, "Amsterdam"))
+    assert len(pts) == len(X.sample_edges(conn, pid(conn, "Amsterdam")))
+    assert all(4 < lon < 5.5 and 52 < lat < 53 for lon, lat in pts)
 
 
 def test_matched_samples_keep_the_road_class_of_the_municipal_feature(conn):
