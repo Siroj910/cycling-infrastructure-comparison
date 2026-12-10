@@ -50,3 +50,7 @@ def eligible_query(bbox: str) -> str:
 )->.e;
 .e out count;
 .e out body geom;"""
+
+# Analysis (proposal section 3)
+SEED = 50000310
+PERMUTATIONS = 9999

@@ -34,3 +34,12 @@ Commits up to 28 Oct 2026 made with AI help carry a `Co-Authored-By: Claude` tra
 - **Found and fixed:** my CP1 queries would have counted Amsterdam twice for Pair 3 (one service failed part-way). Queries now use `analysis_features`.
 - **Checked:** loaded all 3 pairs into a fresh database; shares match the earlier results; no duplicates in real data; 2 facilities flagged for review.
 - **My review / changes:** _to fill in_
+
+## 2026-12-10 (Thu), evening
+
+- **Tool:** Claude (Anthropic), chat session.
+- **Asked:** build milestone 3 (statistical analysis, checkpoint 3) from my approved proposal v3 and addendum.
+- **Produced:** `bikecollect/grid.py`, `network.py`, `metrics.py`, `stats.py`, `analyse.py`, `plots.py`; schema version 3 (processing_runs, network_nodes, network_edges, edge_facilities, edge_sources, cell_metrics); `tests/test_analysis.py` (16 tests); `docs/checkpoints/cp3.md`. 66 tests pass.
+- **Found:** my CP1 queries differ from the six approved queries in the proposal; the approved ones will replace them. The approved gap review (candidate gaps between components) is not the same as the classification review I built in M2; it will be added later.
+- **Checked:** totals and protection shares match the feasibility results and the collector reports; cell lengths reconcile to the core length; two-fit methods (full, Ord) agree; results are reproducible with the fixed seed.
+- **My review / changes:** _to fill in_

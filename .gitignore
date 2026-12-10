@@ -9,3 +9,4 @@ data/*.sqlite
 pair*_run.log
 *.command
 *.bundle
+_to_delete/

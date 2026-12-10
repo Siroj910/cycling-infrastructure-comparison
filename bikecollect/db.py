@@ -8,6 +8,7 @@ Tables
   quality_events   every check result (C1-C7 per snapshot, P1-P6 per run, load-time checks)
   quarantine       facilities held out of analysis (duplicates), with the reason
   gap_reviews      human decisions on facilities flagged for review
+  processing_runs, network_nodes, network_edges, edge_facilities, edge_sources, cell_metrics: the analysis network and its results
 View analysis_features: facilities of valid pairs, minus quarantined ones. Analysis and queries read this.
 
 The database is derived data: it is not committed and can always be rebuilt from the raw
@@ -16,7 +17,7 @@ snapshots in data/ with `python -m bikecollect.load --all`.
 import os, sqlite3
 
 DEFAULT_DB = os.path.join("data", "bikecollect.sqlite")
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS provenance (
@@ -133,6 +134,78 @@ JOIN snapshots s ON s.snapshot_id = f.snapshot_id
 LEFT JOIN quarantine q ON q.snapshot_id = f.snapshot_id AND q.osm_way_id = f.osm_way_id
                       AND q.facility_no = f.facility_no
 WHERE s.pair_valid = 1 AND q.snapshot_id IS NULL;
+
+CREATE TABLE IF NOT EXISTS processing_runs (
+    run_id       TEXT PRIMARY KEY,
+    snapshot_id  TEXT NOT NULL REFERENCES snapshots(snapshot_id),
+    code_commit  TEXT,
+    config_hash  TEXT NOT NULL,
+    created_utc  TEXT NOT NULL,
+    status       TEXT NOT NULL CHECK (status IN ('complete', 'failed'))
+);
+
+CREATE TABLE IF NOT EXISTS network_nodes (
+    run_id        TEXT NOT NULL REFERENCES processing_runs(run_id),
+    node_id       INTEGER NOT NULL,
+    x             REAL NOT NULL,
+    y             REAL NOT NULL,
+    in_core       INTEGER NOT NULL CHECK (in_core IN (0, 1)),
+    near_boundary INTEGER NOT NULL CHECK (near_boundary IN (0, 1)),
+    degree        INTEGER NOT NULL CHECK (degree >= 0),
+    PRIMARY KEY (run_id, node_id)
+);
+
+CREATE TABLE IF NOT EXISTS network_edges (
+    run_id             TEXT NOT NULL REFERENCES processing_runs(run_id),
+    edge_id            TEXT NOT NULL,
+    start_node_id      INTEGER NOT NULL,
+    end_node_id        INTEGER NOT NULL,
+    geometry_length_m  REAL NOT NULL CHECK (geometry_length_m >= 0),
+    core_length_m      REAL NOT NULL CHECK (core_length_m >= 0),
+    way_id             INTEGER NOT NULL,
+    component_id       INTEGER,
+    geometry_json      TEXT NOT NULL CHECK (geometry_json <> '[]'),
+    PRIMARY KEY (run_id, edge_id),
+    FOREIGN KEY (run_id, start_node_id) REFERENCES network_nodes(run_id, node_id),
+    FOREIGN KEY (run_id, end_node_id) REFERENCES network_nodes(run_id, node_id)
+);
+
+CREATE TABLE IF NOT EXISTS edge_facilities (
+    run_id             TEXT NOT NULL,
+    edge_id            TEXT NOT NULL,
+    facility_no        INTEGER NOT NULL,
+    side               TEXT,
+    category           TEXT NOT NULL,
+    protection         TEXT CHECK (protection IN ('P', 'U', 'X') OR protection IS NULL),
+    in_length          INTEGER NOT NULL CHECK (in_length IN (0, 1)),
+    facility_length_m  REAL NOT NULL CHECK (facility_length_m >= 0),
+    reason             TEXT,
+    PRIMARY KEY (run_id, edge_id, facility_no),
+    FOREIGN KEY (run_id, edge_id) REFERENCES network_edges(run_id, edge_id)
+);
+
+CREATE TABLE IF NOT EXISTS edge_sources (
+    run_id       TEXT NOT NULL,
+    edge_id      TEXT NOT NULL,
+    snapshot_id  TEXT NOT NULL,
+    osm_way_id   INTEGER NOT NULL,
+    facility_no  INTEGER NOT NULL,
+    PRIMARY KEY (run_id, edge_id, facility_no),
+    FOREIGN KEY (run_id, edge_id) REFERENCES network_edges(run_id, edge_id),
+    FOREIGN KEY (snapshot_id, osm_way_id, facility_no) REFERENCES source_features(snapshot_id, osm_way_id, facility_no)
+);
+
+CREATE TABLE IF NOT EXISTS cell_metrics (
+    run_id             TEXT NOT NULL REFERENCES processing_runs(run_id),
+    cell_id            INTEGER NOT NULL CHECK (cell_id BETWEEN 0 AND 63),
+    length_km          REAL NOT NULL CHECK (length_km >= 0),
+    protected_km       REAL NOT NULL,
+    unprotected_km     REAL NOT NULL,
+    unknown_km         REAL NOT NULL,
+    density_km_per_km2 REAL NOT NULL,
+    method_version     TEXT NOT NULL,
+    PRIMARY KEY (run_id, cell_id)
+);
 """
 
 
@@ -150,7 +223,7 @@ def connect(path: str = DEFAULT_DB) -> sqlite3.Connection:
 def init_schema(conn: sqlite3.Connection) -> None:
     """Create all tables if missing (idempotent) and record the schema version."""
     version = conn.execute("PRAGMA user_version").fetchone()[0]
-    if version not in (0, 1, SCHEMA_VERSION):
+    if version not in (0, 1, 2, SCHEMA_VERSION):
         raise RuntimeError(f"database schema version {version}, code expects {SCHEMA_VERSION}")
     conn.executescript(SCHEMA)
     conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")

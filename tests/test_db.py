@@ -9,7 +9,7 @@ from bikecollect import db
 def test_schema_creates_seven_tables_and_is_idempotent(tmp_path):
     path = str(tmp_path / "data" / "t.sqlite")
     conn = db.connect(path)
-    expected = ["gap_reviews", "provenance", "quality_events", "quarantine", "snapshots", "source_features", "sources"]
+    expected = ["cell_metrics", "edge_facilities", "edge_sources", "gap_reviews", "network_edges", "network_nodes", "processing_runs", "provenance", "quality_events", "quarantine", "snapshots", "source_features", "sources"]
     assert db.table_names(conn) == expected
     conn.close()
     conn = db.connect(path)                     # second open: no error, nothing duplicated

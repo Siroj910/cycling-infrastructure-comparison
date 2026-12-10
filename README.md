@@ -50,6 +50,16 @@ python -m bikecollect.review import <file.csv>
 Loading a run quarantines duplicate facilities and flags repeated responses. Queries and analysis read the
 `analysis_features` view: valid pairs only, quarantined facilities left out. Checkpoint notes are in `docs/checkpoints/`.
 
+## Analysis
+
+```
+pip install -r requirements.txt
+python -m bikecollect.analyse        # latest valid pair: results/analysis_<run>.json, results/figures/, database tables
+```
+
+Network, indicators (density, protected share, connectivity, dead-end rate), spatial error model with checks D1-D3,
+Moran's I with Holm correction and the sensitivity runs follow proposal v3 and its addendum. See `docs/checkpoints/cp3.md`.
+
 ## Feasibility run (pre-approval, not assessed)
 
 `feasibility/20261026T142511Z/` holds the paired test from 26 Oct 2026. It is never moved into `data/` or used in
