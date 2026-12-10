@@ -94,3 +94,10 @@ def test_layer_items_accepts_geojson_hal_and_plain_lists():
     assert X.layer_items({"_embedded": {"edges": [1, 2]}}) == ([1, 2], None)
     assert X.layer_items([1, 2, 3]) == ([1, 2, 3], None)
     assert X.feature_geometry({"geometrie": {"type": "Point", "coordinates": [0, 0]}}) is not None
+
+
+def test_next_page_link_is_found_in_object_or_list_form():
+    assert X._next_url({"next": {"href": "n"}}) == "n"
+    assert X._next_url([{"rel": "self", "href": "s"}, {"rel": "next", "href": "n"}]) == "n"
+    assert X._next_url([{"rel": "self", "href": "s"}]) is None and X._next_url(None) is None
+    assert X.layer_items({"features": [1], "_embedded": [9]})[0] == [1]

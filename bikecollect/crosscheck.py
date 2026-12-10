@@ -73,16 +73,30 @@ def fetch_layer(city, get=http_get, max_pages=500):
                       "features_downloaded": len(features), "sha256": raw_hash.hexdigest()}
 
 
+def _next_url(links):
+    """Next-page URL from a HAL links object ({'next': {'href': ...}}) or a list of {'rel': 'next', 'href': ...}."""
+    if isinstance(links, dict):
+        nxt = links.get("next")
+        return nxt.get("href") if isinstance(nxt, dict) else nxt if isinstance(nxt, str) else None
+    if isinstance(links, list):
+        for link in links:
+            if isinstance(link, dict) and link.get("rel") == "next":
+                return link.get("href")
+    return None
+
+
 def layer_items(doc):
     """Features of one response page and the URL of the next page. Accepts GeoJSON, HAL JSON and plain lists."""
     if isinstance(doc, list):
         return doc, None
     items = doc.get("features")
     if items is None:
-        embedded = doc.get("_embedded") or {}
-        items = next((v for v in embedded.values() if isinstance(v, list)), [])
-    nxt = (doc.get("_links") or {}).get("next") or {}
-    return items, nxt.get("href") if isinstance(nxt, dict) else None
+        embedded = doc.get("_embedded")
+        if isinstance(embedded, dict):
+            items = next((v for v in embedded.values() if isinstance(v, list)), [])
+        else:
+            items = embedded if isinstance(embedded, list) else []
+    return items, _next_url(doc.get("_links"))
 
 
 def read_layer(path):
